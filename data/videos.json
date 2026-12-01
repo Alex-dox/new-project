@@ -1,0 +1,575 @@
+[
+  {
+    "vimeoUrl": "https://vimeo.com/1126781538",
+    "thumbnail": "/thumbnails/video1.jpg",
+    "title": {
+      "en": "Saudi Arabia — Get the Job!",
+      "fr": "Saudi Arabia — Get the Job!",
+      "uk": "Saudi Arabia — Get the Job!",
+      "ru": "Saudi Arabia — Get the Job!"
+    },
+    "shortDescription": {
+      "en": "Campaign spot highlighting opportunities in Saudi Arabia with energetic pacing and bold typography.",
+      "fr": "Spot de campagne présentant des opportunités en Arabie saoudite avec un rythme énergique et une typographie affirmée.",
+      "uk": "Кампанійний ролик про можливості в Саудівській Аравії з енергійним темпом і виразною типографікою.",
+      "ru": "Кампанийный ролик о возможностях в Саудовской Аравии с энергичным темпом и выразительной типографикой."
+    },
+    "fullDescription": {
+      "en": "A concise, story-driven promo shaped around clear messaging, fast visual progression and a strong typographic rhythm.",
+      "fr": "Une vidéo promotionnelle concise et narrative, construite autour d’un message clair, d’une progression visuelle rapide et d’un rythme typographique marqué.",
+      "uk": "Лаконічне сюжетне промо, побудоване навколо зрозумілого повідомлення, швидкого візуального розвитку та сильного типографічного ритму.",
+      "ru": "Лаконичное сюжетное промо, построенное вокруг ясного сообщения, быстрого визуального развития и сильного типографического ритма."
+    },
+    "techniques": [
+      "ai"
+    ],
+    "format": "advertising",
+    "role": {
+      "en": "AI video production and motion design.",
+      "fr": "Production vidéo IA et motion design.",
+      "uk": "AI-відеопродакшн і motion design.",
+      "ru": "AI-видеопродакшн и motion design."
+    },
+    "pipeline": true,
+    "pipelineNote": {
+      "en": "An AI-assisted workflow connecting generation, selection, motion and delivery.",
+      "fr": "Un workflow assisté par l’IA reliant génération, sélection, animation et livraison.",
+      "uk": "AI-воркфлоу, що поєднує генерацію, відбір, анімацію та фінальну передачу.",
+      "ru": "AI-воркфлоу, объединяющий генерацию, отбор, анимацию и финальную передачу."
+    },
+    "aspectRatio": "16:9",
+    "year": "2026",
+    "featured": true,
+    "published": true,
+    "contentType": "project"
+  },
+  {
+    "vimeoUrl": "https://vimeo.com/1126781301",
+    "thumbnail": "/thumbnails/video2.jpg",
+    "title": {
+      "en": "Pulse — Scalable Web Production Case Study",
+      "fr": "Pulse — Étude de cas sur une production web à grande échelle",
+      "uk": "Pulse — Кейс масштабованого вебвиробництва",
+      "ru": "Pulse — Кейс масштабируемого веб-производства"
+    },
+    "shortDescription": {
+      "en": "A corporate case study showing how a 15-person team used deeply automated workflows to launch 175 websites in three months.",
+      "fr": "Une étude de cas corporate montrant comment une équipe de 15 personnes a utilisé des workflows fortement automatisés pour lancer 175 sites web en trois mois.",
+      "uk": "Корпоративний кейс про те, як команда з 15 людей за допомогою глибоко автоматизованих процесів запустила 175 сайтів за три місяці.",
+      "ru": "Корпоративный кейс о том, как команда из 15 человек с помощью глубоко автоматизированных процессов запустила 175 сайтов за три месяца."
+    },
+    "fullDescription": {
+      "en": "A corporate case study telling the story of a 15-person team that launched 175 websites in just three months. The film highlights an integrated production system covering design, content, development, maintenance and SEO—demonstrating how automation and carefully designed workflows enable a compact team to deliver at scale.",
+      "fr": "Une étude de cas corporate racontant comment une équipe de 15 personnes a lancé 175 sites web en seulement trois mois. Le film met en avant un système de production intégré couvrant le design, le contenu, le développement, la maintenance et le SEO, montrant comment l’automatisation et des workflows soigneusement conçus permettent à une équipe compacte de produire à grande échelle.",
+      "uk": "Корпоративний кейс про команду з 15 людей, яка запустила 175 сайтів лише за три місяці. Фільм показує інтегровану виробничу систему, що охоплює дизайн, контент, розробку, підтримку та SEO, демонструючи, як автоматизація й ретельно спроєктовані процеси дають компактній команді змогу працювати у великому масштабі.",
+      "ru": "Корпоративный кейс о команде из 15 человек, которая запустила 175 сайтов всего за три месяца. Фильм показывает интегрированную производственную систему, охватывающую дизайн, контент, разработку, поддержку и SEO, демонстрируя, как автоматизация и тщательно спроектированные процессы позволяют компактной команде работать в большом масштабе."
+    },
+    "techniques": [
+      "motion"
+    ],
+    "format": "explainer",
+    "role": {
+      "en": "Concept, creative direction, visual design, motion design, animation, editing and final delivery.",
+      "fr": "Concept, direction créative, design visuel, motion design, animation, montage et livraison finale.",
+      "uk": "Концепт, креативний напрям, візуальний дизайн, motion design, анімація, монтаж і фінальна здача.",
+      "ru": "Концепция, креативное направление, визуальный дизайн, motion design, анимация, монтаж и финальная сдача."
+    },
+    "pipeline": false,
+    "pipelineNote": {},
+    "aspectRatio": "16:9",
+    "year": "2026",
+    "featured": false,
+    "published": true,
+    "contentType": "project"
+  },
+  {
+    "vimeoUrl": "https://vimeo.com/1126781752",
+    "thumbnail": "/thumbnails/video3.jpg",
+    "title": {
+      "en": "Pulsar",
+      "fr": "Pulsar",
+      "uk": "Pulsar",
+      "ru": "Pulsar"
+    },
+    "shortDescription": {
+      "en": "Stylized spot with slick UI captures and bold neon color blocking for a technology brand.",
+      "fr": "Spot stylisé pour une marque technologique, avec captures d’interface soignées et aplats néon affirmés.",
+      "uk": "Стилізований ролик для технологічного бренду з виразною UI-графікою та сміливими неоновими кольорами.",
+      "ru": "Стилизованный ролик для технологического бренда с выразительной UI-графикой и смелыми неоновыми цветами."
+    },
+    "fullDescription": {
+      "en": "A technology-led visual system combining interface motion, saturated color and controlled transitions in a compact brand film.",
+      "fr": "Un système visuel technologique qui réunit animation d’interface, couleurs saturées et transitions maîtrisées dans un film de marque compact.",
+      "uk": "Технологічна візуальна система, що поєднує анімацію інтерфейсу, насичений колір і контрольовані переходи в компактному брендовому ролику.",
+      "ru": "Технологичная визуальная система, объединяющая интерфейсную анимацию, насыщенный цвет и контролируемые переходы в компактном брендовом ролике."
+    },
+    "techniques": [
+      "motion",
+      "ai"
+    ],
+    "format": "guide",
+    "role": {
+      "en": "Motion design and AI-assisted production.",
+      "fr": "Motion design et production assistée par l’IA.",
+      "uk": "Motion design і продакшн із підтримкою AI.",
+      "ru": "Motion design и продакшн с поддержкой AI."
+    },
+    "pipeline": true,
+    "pipelineNote": {
+      "en": "A hybrid workflow connecting AI-generated assets with motion design and compositing.",
+      "fr": "Un workflow hybride reliant les éléments générés par IA au motion design et au compositing.",
+      "uk": "Гібридний воркфлоу, що поєднує згенеровані AI-матеріали з motion design і композитингом.",
+      "ru": "Гибридный воркфлоу, объединяющий сгенерированные AI-материалы с motion design и композитингом."
+    },
+    "aspectRatio": "16:9",
+    "year": "2026",
+    "featured": false,
+    "published": true,
+    "contentType": "project"
+  },
+  {
+    "vimeoUrl": "https://vimeo.com/1126781589",
+    "thumbnail": "/thumbnails/video4.jpg",
+    "title": {
+      "en": "Possible Reality — Exhibition Promo",
+      "fr": "Possible Reality — Promotion d’exposition",
+      "uk": "Possible Reality — Промо виставки",
+      "ru": "Possible Reality — Промо выставки"
+    },
+    "shortDescription": {
+      "en": "An exhibition promo for Mahamashlo’s abstract painting series Possible Reality, combining motion and original music to transform the artworks into an immersive visual world.",
+      "fr": "Une promotion d’exposition pour la série de peintures abstraites Possible Reality de Mahamashlo, associant mouvement et musique originale pour transformer les œuvres en un univers visuel immersif.",
+      "uk": "Промо виставки абстрактних картин Mahamashlo із серії Possible Reality, що поєднує анімацію та оригінальну музику, перетворюючи роботи на захопливий візуальний світ.",
+      "ru": "Промо выставки абстрактных картин Mahamashlo из серии Possible Reality, объединяющее анимацию и оригинальную музыку в цельный визуальный мир."
+    },
+    "fullDescription": {
+      "en": "Created to promote Mahamashlo’s Possible Reality exhibition, the film builds a visual world inspired by the artist’s abstract paintings. Rather than moving rapidly through the entire collection, the edit gives selected works more time on screen, allowing the viewer to pause and contemplate them. I developed the concept, animation and original music, using After Effects as the main production tool. All featured artworks were created by Mahamashlo.",
+      "fr": "Créé pour promouvoir l’exposition Possible Reality de Mahamashlo, le film construit un univers visuel inspiré par les peintures abstraites de l’artiste. Plutôt que de parcourir rapidement toute la collection, le montage accorde davantage de temps à certaines œuvres, permettant au spectateur de s’arrêter et de les contempler. J’ai développé le concept, l’animation et la musique originale, avec After Effects comme principal outil de production. Toutes les œuvres présentées ont été créées par Mahamashlo.",
+      "uk": "Фільм створено для промо виставки Possible Reality художниці Mahamashlo та вибудовує візуальний світ, натхнений її абстрактними картинами. Замість швидкого перегляду всієї колекції монтаж довше затримується на окремих роботах, даючи глядачеві час зупинитися й споглядати їх. Я розробив концепт, анімацію та оригінальну музику, використовуючи After Effects як основний інструмент. Усі представлені картини створені Mahamashlo.",
+      "ru": "Фильм создан для продвижения выставки Possible Reality художницы Mahamashlo и выстраивает визуальный мир, вдохновлённый её абстрактными картинами. Вместо быстрого просмотра всей коллекции монтаж дольше задерживается на отдельных работах, позволяя зрителю остановиться и рассмотреть их. Я разработал концепцию, анимацию и оригинальную музыку, используя After Effects как основной инструмент. Все представленные картины созданы Mahamashlo."
+    },
+    "techniques": [
+      "motion"
+    ],
+    "format": "film",
+    "role": {
+      "en": "Concept, art direction, motion design, animation, editing and original music.",
+      "fr": "Concept, direction artistique, motion design, animation, montage et musique originale.",
+      "uk": "Концепт, артдирекшн, motion design, анімація, монтаж та оригінальна музика.",
+      "ru": "Концепция, арт-дирекшн, motion design, анимация, монтаж и оригинальная музыка."
+    },
+    "pipeline": false,
+    "pipelineNote": {},
+    "aspectRatio": "16:9",
+    "featured": false,
+    "published": true,
+    "contentType": "project"
+  },
+  {
+    "vimeoUrl": "https://vimeo.com/1126782138",
+    "thumbnail": "/thumbnails/video5.jpg",
+    "title": {
+      "en": "WVB Promo",
+      "fr": "WVB Promo",
+      "uk": "WVB Promo",
+      "ru": "WVB Promo"
+    },
+    "shortDescription": {
+      "en": "Bold brand anthem with kinetic typography and energetic transitions.",
+      "fr": "Film de marque affirmé, porté par une typographie cinétique et des transitions énergiques.",
+      "uk": "Виразний брендовий ролик із кінетичною типографікою та енергійними переходами.",
+      "ru": "Выразительный брендовый ролик с кинетической типографикой и энергичными переходами."
+    },
+    "fullDescription": {
+      "en": "A high-energy brand edit using bold type, graphic rhythm and fast transitions.",
+      "fr": "Un montage de marque énergique fondé sur une typographie forte, un rythme graphique et des transitions rapides.",
+      "uk": "Енергійний брендовий монтаж із виразною типографікою, графічним ритмом і швидкими переходами.",
+      "ru": "Энергичный брендовый монтаж с выразительной типографикой, графическим ритмом и быстрыми переходами."
+    },
+    "techniques": [
+      "motion"
+    ],
+    "format": "advertising",
+    "role": {
+      "en": "Motion design and editing.",
+      "fr": "Motion design et montage.",
+      "uk": "Motion design і монтаж.",
+      "ru": "Motion design и монтаж."
+    },
+    "pipeline": false,
+    "pipelineNote": {},
+    "aspectRatio": "16:9",
+    "featured": false,
+    "published": true,
+    "contentType": "project"
+  },
+  {
+    "vimeoUrl": "https://vimeo.com/1126782054",
+    "thumbnail": "/thumbnails/video6.jpg",
+    "title": {
+      "en": "WVB",
+      "fr": "WVB",
+      "uk": "WVB",
+      "ru": "WVB"
+    },
+    "shortDescription": {
+      "en": "Showcase edit mixing live action, graphics and bold color accents.",
+      "fr": "Montage de présentation mêlant prises de vue réelles, graphisme et accents colorés affirmés.",
+      "uk": "Презентаційний монтаж, що поєднує живі кадри, графіку та сміливі кольорові акценти.",
+      "ru": "Презентационный монтаж, сочетающий живые кадры, графику и смелые цветовые акценты."
+    },
+    "fullDescription": {
+      "en": "A showcase piece balancing live footage with graphic overlays and a vivid color system.",
+      "fr": "Une vidéo de présentation qui équilibre images réelles, habillage graphique et système coloré vif.",
+      "uk": "Презентаційна робота, що балансує живі кадри, графічні оверлеї та яскраву колірну систему.",
+      "ru": "Презентационная работа, балансирующая живые кадры, графические оверлеи и яркую цветовую систему."
+    },
+    "techniques": [
+      "motion"
+    ],
+    "format": "advertising",
+    "role": {
+      "en": "Motion design and editing.",
+      "fr": "Motion design et montage.",
+      "uk": "Motion design і монтаж.",
+      "ru": "Motion design и монтаж."
+    },
+    "pipeline": false,
+    "pipelineNote": {},
+    "aspectRatio": "16:9",
+    "featured": false,
+    "published": true,
+    "contentType": "project"
+  },
+  {
+    "vimeoUrl": "https://vimeo.com/1126782179",
+    "thumbnail": "/thumbnails/video7.jpg",
+    "title": {
+      "en": "Small Ad",
+      "fr": "Small Ad",
+      "uk": "Small Ad",
+      "ru": "Small Ad"
+    },
+    "shortDescription": {
+      "en": "Concise social-first edit with quick cuts and product focus.",
+      "fr": "Montage concis pensé pour les réseaux sociaux, avec coupes rapides et priorité au produit.",
+      "uk": "Лаконічний ролик для соцмереж зі швидким монтажем і фокусом на продукті.",
+      "ru": "Лаконичный ролик для соцсетей с быстрым монтажом и фокусом на продукте."
+    },
+    "fullDescription": {
+      "en": "A short-form product edit designed for immediate attention and clear product visibility.",
+      "fr": "Un montage produit court, conçu pour capter immédiatement l’attention et garder le produit lisible.",
+      "uk": "Короткий продуктовий монтаж, створений для миттєвої уваги та чіткого показу продукту.",
+      "ru": "Короткий продуктовый монтаж, созданный для мгновенного внимания и ясного показа продукта."
+    },
+    "techniques": [
+      "motion"
+    ],
+    "format": "advertising",
+    "role": {
+      "en": "Motion design and editing.",
+      "fr": "Motion design et montage.",
+      "uk": "Motion design і монтаж.",
+      "ru": "Motion design и монтаж."
+    },
+    "pipeline": false,
+    "pipelineNote": {},
+    "aspectRatio": "16:9",
+    "featured": false,
+    "published": true,
+    "contentType": "project"
+  },
+  {
+    "vimeoUrl": "https://vimeo.com/1126782216",
+    "thumbnail": "/thumbnails/video8.jpg",
+    "title": {
+      "en": "Promo",
+      "fr": "Promo",
+      "uk": "Promo",
+      "ru": "Promo"
+    },
+    "shortDescription": {
+      "en": "High-impact promo blending close-ups and macro product shots.",
+      "fr": "Promotion à fort impact mêlant gros plans et prises de vue macro du produit.",
+      "uk": "Ефектне промо, що поєднує крупні плани та макрозйомку продукту.",
+      "ru": "Эффектное промо, сочетающее крупные планы и макросъёмку продукта."
+    },
+    "fullDescription": {
+      "en": "A product-focused promo using macro detail, close framing and decisive transitions.",
+      "fr": "Une promotion centrée sur le produit, fondée sur les détails macro, les cadrages serrés et des transitions franches.",
+      "uk": "Продуктове промо з макродеталями, близьким кадруванням і виразними переходами.",
+      "ru": "Продуктовое промо с макродеталями, близким кадрированием и выразительными переходами."
+    },
+    "techniques": [
+      "motion"
+    ],
+    "format": "advertising",
+    "role": {
+      "en": "Motion design and editing.",
+      "fr": "Motion design et montage.",
+      "uk": "Motion design і монтаж.",
+      "ru": "Motion design и монтаж."
+    },
+    "pipeline": false,
+    "pipelineNote": {},
+    "aspectRatio": "16:9",
+    "featured": false,
+    "published": true,
+    "contentType": "project"
+  },
+  {
+    "vimeoUrl": "https://vimeo.com/1126782307",
+    "thumbnail": "/thumbnails/video9.jpg",
+    "title": {
+      "en": "Corporate Template",
+      "fr": "Corporate Template",
+      "uk": "Corporate Template",
+      "ru": "Corporate Template"
+    },
+    "shortDescription": {
+      "en": "Corporate communication cut with clean branding and modern overlays.",
+      "fr": "Vidéo de communication corporate avec identité claire et habillage graphique moderne.",
+      "uk": "Корпоративний комунікаційний ролик із чистим брендингом і сучасними графічними оверлеями.",
+      "ru": "Корпоративный коммуникационный ролик с чистым брендингом и современными графическими оверлеями."
+    },
+    "fullDescription": {
+      "en": "A clean, reusable corporate format built around hierarchy, brand consistency and modern graphic overlays.",
+      "fr": "Un format corporate clair et réutilisable, construit autour de la hiérarchie, de la cohérence de marque et d’un habillage moderne.",
+      "uk": "Чистий багаторазовий корпоративний формат, побудований навколо ієрархії, послідовного брендингу й сучасної графіки.",
+      "ru": "Чистый многоразовый корпоративный формат, построенный вокруг иерархии, последовательного брендинга и современной графики."
+    },
+    "techniques": [
+      "motion"
+    ],
+    "format": "explainer",
+    "role": {
+      "en": "Motion design and reusable template design.",
+      "fr": "Motion design et conception de modèles réutilisables.",
+      "uk": "Motion design і створення багаторазового шаблону.",
+      "ru": "Motion design и создание многоразового шаблона."
+    },
+    "pipeline": true,
+    "pipelineNote": {
+      "en": "A reusable communication template built around structured content and repeatable graphic rules.",
+      "fr": "Un modèle de communication réutilisable fondé sur un contenu structuré et des règles graphiques reproductibles.",
+      "uk": "Багаторазовий комунікаційний шаблон на основі структурованого контенту та повторюваних графічних правил.",
+      "ru": "Многоразовый коммуникационный шаблон на основе структурированного контента и повторяемых графических правил."
+    },
+    "aspectRatio": "16:9",
+    "featured": false,
+    "published": true,
+    "contentType": "project"
+  },
+  {
+    "vimeoUrl": "https://vimeo.com/1126782264",
+    "thumbnail": "/thumbnails/video10.jpg",
+    "title": {
+      "en": "Art Promo",
+      "fr": "Art Promo",
+      "uk": "Art Promo",
+      "ru": "Art Promo"
+    },
+    "shortDescription": {
+      "en": "Elegant minimal promo focused on typography, pace and composition.",
+      "fr": "Promotion minimaliste et élégante centrée sur la typographie, le rythme et la composition.",
+      "uk": "Елегантне мінімалістичне промо з акцентом на типографіці, темпі та композиції.",
+      "ru": "Элегантное минималистичное промо с акцентом на типографике, темпе и композиции."
+    },
+    "fullDescription": {
+      "en": "A typography-led art promo with measured pacing and careful composition.",
+      "fr": "Une promotion artistique guidée par la typographie, au rythme mesuré et à la composition soignée.",
+      "uk": "Артпромо, побудоване на типографіці, виваженому темпі та уважній композиції.",
+      "ru": "Арт-промо, построенное на типографике, выверенном темпе и внимательной композиции."
+    },
+    "techniques": [
+      "motion"
+    ],
+    "format": "film",
+    "role": {
+      "en": "Motion design and editing.",
+      "fr": "Motion design et montage.",
+      "uk": "Motion design і монтаж.",
+      "ru": "Motion design и монтаж."
+    },
+    "pipeline": false,
+    "pipelineNote": {},
+    "aspectRatio": "16:9",
+    "featured": false,
+    "published": true,
+    "contentType": "project"
+  },
+  {
+    "vimeoUrl": "https://vimeo.com/1251457355",
+    "title": {
+      "en": "Words",
+      "fr": "Words",
+      "uk": "Words",
+      "ru": "Words"
+    },
+    "shortDescription": {
+      "en": "An experimental motion piece that uses words as graphic forms to explore how images take on meaning of their own.",
+      "fr": "Une expérimentation en motion design où les mots deviennent des formes graphiques et où l’image acquiert son propre sens.",
+      "uk": "Експериментальна моушн-робота про те, як слова стають графічними формами, а зображення набуває власного сенсу.",
+      "ru": "Экспериментальный моушн-ролик о том, как слова становятся графикой, а изображение обретает собственный смысл."
+    },
+    "fullDescription": {
+      "en": "An experimental motion piece about abstraction and the moment an image becomes a form of expression in its own right. Key words from the voiceover become the main graphic elements, each taking on a visual language shaped by its meaning and context. Animation connects them into a continuous narrative, moving from a literal reading of the words toward a more emotional and imaginative one.",
+      "fr": "Ce film expérimental explore l’abstraction et le moment où l’image devient un moyen d’expression à part entière. Les mots clés de la voix off deviennent les éléments graphiques du film. Chacun adopte un langage visuel lié à son sens et à son contexte. L’animation les relie en un récit continu qui passe d’une lecture littérale à une interprétation plus sensible et imagée.",
+      "uk": "Робота досліджує абстракцію та момент, коли зображення стає самостійним засобом вираження. Ключові слова з закадрового тексту стають основними графічними елементами. Кожне отримує власну візуальну мову, пов’язану з його значенням і контекстом. Анімація поєднує їх у безперервну розповідь, що веде від буквального прочитання до емоційного й образного сприйняття.",
+      "ru": "Экспериментальный моушн-ролик исследует природу абстракции и момент, когда изображение становится самостоятельным выразительным средством. Ключевые слова из закадрового текста становятся основным графическим инструментом. Каждое получает собственный визуальный язык, а анимация связывает их в непрерывное повествование — от буквального восприятия к эмоциональному и образному прочтению."
+    },
+    "techniques": [
+      "ai"
+    ],
+    "role": {},
+    "pipeline": false,
+    "pipelineNote": {},
+    "aspectRatio": null,
+    "featured": false,
+    "published": true,
+    "contentType": "project"
+  },
+  {
+    "vimeoUrl": "https://vimeo.com/1251457269",
+    "title": {
+      "en": "Sneakers Showcase",
+      "fr": "Sneakers Showcase",
+      "uk": "Sneakers Showcase",
+      "ru": "Sneakers Showcase"
+    },
+    "shortDescription": {
+      "en": "A rhythmic sneaker showcase that brings out the materials, silhouette and streetwear character through macro shots, typography and 3D transitions.",
+      "fr": "Une présentation rythmée de sneakers qui mêle plans macro, typographie et transitions 3D pour révéler les matières et la silhouette.",
+      "uk": "Динамічний ролик про кросівки, у якому макроплани, типографіка й 3D-переходи підкреслюють матеріали, силует та естетику вуличного стилю.",
+      "ru": "Динамичный продуктовый ролик о кроссовках: макропланы, типографика и 3D-переходы подчёркивают материалы, силуэт и эстетику уличного стиля."
+    },
+    "fullDescription": {
+      "en": "A product film that presents sneakers through their construction, silhouette and connection to streetwear. The motion and sound draw attention to design details, from material textures to the overall shape. Macro shots, expressive typography and fluid 3D transitions come together in a sequence timed to the soundtrack.",
+      "fr": "Ce film produit présente des sneakers à travers leur construction, leur silhouette et leur lien avec la culture streetwear. Le mouvement et le son mettent en valeur les détails du design, de la texture des matières à la forme d’ensemble. Plans macro, typographie expressive et transitions 3D fluides s’enchaînent au rythme de la bande-son.",
+      "uk": "Ролик показує кросівки через їхню конструкцію, силует і зв’язок із вуличною культурою. Рух і звук акцентують деталі дизайну, від фактури матеріалів до загальної форми. Макроплани, виразна типографіка та плавні 3D-переходи складаються в єдину композицію в ритмі звукового супроводу.",
+      "ru": "Продуктовый ролик раскрывает эстетику кроссовок через технологичность, выразительную форму и культуру уличного стиля. Моушн-графика и звук акцентируют детали, от фактуры материалов до общего силуэта. Макропланы, выразительная типографика и плавные 3D-переходы выстроены в ритме звукового сопровождения."
+    },
+    "techniques": [
+      "ai"
+    ],
+    "role": {},
+    "pipeline": false,
+    "pipelineNote": {},
+    "aspectRatio": null,
+    "featured": false,
+    "published": true,
+    "contentType": "project"
+  },
+  {
+    "vimeoUrl": "https://vimeo.com/1251457191",
+    "title": {
+      "en": "Samu",
+      "fr": "Samu",
+      "uk": "Samu",
+      "ru": "Samu"
+    },
+    "shortDescription": {
+      "en": "An experimental motion piece about how abstract form can express ideas that have no physical shape.",
+      "fr": "Un film expérimental en motion design sur la façon dont les formes abstraites expriment ce qui n’a pas de forme physique.",
+      "uk": "Експериментальна моушн-робота про те, як абстрактна форма виражає те, що не має фізичної форми.",
+      "ru": "Экспериментальный моушн-ролик о том, как абстрактная форма выражает то, у чего нет физического тела."
+    },
+    "fullDescription": {
+      "en": "Samu follows a voiceover about what happens when familiar visual conventions break down and leave room for interpretation. The animation gives the monologue’s key ideas an evolving graphic context. As the sequence moves away from direct illustration, the viewer is invited to find their own way into the meaning.",
+      "fr": "Samu accompagne un monologue sur ce qui se passe lorsque les codes visuels familiers se défont et laissent place à l’interprétation. L’animation donne aux idées clés du texte un contexte graphique qui évolue au fil du récit. En s’éloignant progressivement de l’illustration directe, le film laisse au spectateur la liberté de construire sa propre lecture.",
+      "uk": "Samu візуалізує закадровий монолог про те, як руйнування звичних візуальних кодів відкриває простір для інтерпретації. Анімація створює мінливий графічний контекст для ключових тез. Поступово відходячи від прямої ілюстрації, ролик дає глядачеві можливість самостійно осмислити побачене.",
+      "ru": "Samu визуализирует закадровый монолог о том, как распад привычного визуального языка открывает свободу интерпретации. Анимация создаёт динамичный графический контекст для ключевых тезисов, постепенно переходя от прямой иллюстрации к образам, которые зритель может осмыслить по-своему."
+    },
+    "techniques": [
+      "ai"
+    ],
+    "role": {},
+    "pipeline": false,
+    "pipelineNote": {},
+    "aspectRatio": null,
+    "featured": false,
+    "published": true,
+    "contentType": "project"
+  },
+  {
+    "vimeoUrl": "https://vimeo.com/1251457120",
+    "title": {
+      "en": "Cold Relic",
+      "fr": "Cold Relic",
+      "uk": "Cold Relic",
+      "ru": "Cold Relic"
+    },
+    "shortDescription": {
+      "en": "A cinematic product film that presents a smart ring and accessories through the visual language of fashion, jewellery and futuristic technology.",
+      "fr": "Un film produit à l’esthétique cinématographique qui présente une bague connectée et des accessoires, au croisement de la mode, de la joaillerie et des technologies futuristes.",
+      "uk": "Кінематографічний ролик про смарт-кільце й аксесуари на перетині високої моди, ювелірного мистецтва та футуристичних технологій.",
+      "ru": "Кинематографичный продуктовый ролик о смарт-кольце и аксессуарах на стыке высокой моды, ювелирного искусства и футуристичных технологий."
+    },
+    "fullDescription": {
+      "en": "Cold Relic presents a smart ring and accessories as contemporary design objects, with macro shots and 3D visuals revealing their forms and materials. A clear, liquid-like substance envelops the character and gives the film its futuristic imagery. High-contrast lighting, colour inversions and restrained typography carry that aesthetic through the sequence.",
+      "fr": "Cold Relic présente une bague connectée et des accessoires comme des objets de design contemporains. Les plans macro et les images 3D révèlent leurs formes et leurs matériaux. Une matière liquide et transparente enveloppe le personnage et donne au film son caractère futuriste. Un éclairage contrasté, des inversions de couleurs et une typographie sobre prolongent cette esthétique.",
+      "uk": "Cold Relic показує смарт-кільце й аксесуари як об’єкти сучасного дизайну. Макроплани та 3D-візуалізація розкривають їхню форму й матеріали. Прозора рідка речовина огортає персонажа й створює футуристичний образ. Контрастне освітлення, інверсії кольору та лаконічна типографіка підтримують цю естетику.",
+      "ru": "Cold Relic представляет смарт-кольцо и аксессуары как объекты современного дизайна. Макропланы и 3D-визуализация раскрывают форму и материалы, а прозрачная жидкая материя, обволакивающая персонажа, создаёт футуристичный образ. Контрастное освещение, цветовые инверсии и лаконичная типографика поддерживают эту эстетику."
+    },
+    "techniques": [
+      "ai"
+    ],
+    "role": {},
+    "pipeline": false,
+    "pipelineNote": {},
+    "aspectRatio": null,
+    "featured": false,
+    "published": true,
+    "contentType": "project"
+  },
+  {
+    "vimeoUrl": "https://vimeo.com/1251457078",
+    "title": {
+      "en": "Eva",
+      "fr": "Eva",
+      "uk": "Eva",
+      "ru": "Eva"
+    },
+    "shortDescription": {
+      "en": "A short animated mecha episode that builds post-apocalyptic tension and caps it with an absurd twist.",
+      "fr": "Un court épisode animé qui reprend les codes du mecha post-apocalyptique et fait basculer la tension dans l’absurde.",
+      "uk": "Іронічний анімаційний мініепізод в естетиці постапокаліптичного меха-аніме з абсурдною розв’язкою.",
+      "ru": "Ироничный анимационный мини-эпизод в эстетике постапокалиптического меха-аниме с абсурдной развязкой."
+    },
+    "fullDescription": {
+      "en": "Eva plays with the conventions of post-apocalyptic mecha anime. Wide shots of a ruined city, military hardware and graphic interfaces build the tension and set up expectations for a showdown. The climax delivers a different kind of spectacle: a giant combat robot playing heavy rock on an electric guitar amid the ruins.",
+      "fr": "Eva détourne les codes de l’anime mecha post-apocalyptique. Les plans larges d’une ville en ruines, les véhicules militaires et les interfaces graphiques font monter la tension et préparent le spectateur à un affrontement. Au point culminant, un robot de combat géant joue du rock lourd à la guitare électrique au milieu des décombres.",
+      "uk": "Eva переосмислює прийоми постапокаліптичного меха-аніме. Масштабні плани зруйнованого міста, військова техніка й графічні інтерфейси нарощують напругу та готують глядача до протистояння. У кульмінації гігантський бойовий робот грає важкий рок на електрогітарі посеред руїн.",
+      "ru": "Eva переосмысляет эстетику постапокалиптического меха-аниме. Масштабные сцены разрушенного мегаполиса, военная техника и графические интерфейсы постепенно наращивают напряжение. В кульминации жанровое ожидание ломается: гигантский боевой робот играет тяжёлый рок на электрогитаре посреди руин."
+    },
+    "techniques": [
+      "ai"
+    ],
+    "role": {},
+    "pipeline": false,
+    "pipelineNote": {},
+    "aspectRatio": null,
+    "featured": false,
+    "published": true,
+    "contentType": "project"
+  },
+  {
+    "vimeoUrl": "https://vimeo.com/1251497304",
+    "title": {
+      "en": "Showreel",
+      "fr": "Showreel",
+      "uk": "Шоуріл",
+      "ru": "Шоурил"
+    },
+    "shortDescription": {},
+    "fullDescription": {},
+    "techniques": [],
+    "role": {},
+    "pipeline": false,
+    "pipelineNote": {},
+    "aspectRatio": null,
+    "featured": false,
+    "published": true,
+    "contentType": "showreel"
+  }
+]

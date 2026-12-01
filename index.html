@@ -1,410 +1,549 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Portfolio</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background: #ffffff;
-            color: #1a1a1a;
-            line-height: 1.6;
-        }
-
-        .portfolio-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 60px 20px;
-        }
-
-        h1.portfolio-title {
-            font-size: clamp(3rem, 8vw, 6rem);
-            text-align: center;
-            font-weight: 700;
-            letter-spacing: -0.03em;
-            margin-bottom: 2rem;
-        }
-
-        /* MAIN MENU */
-        .main-menu {
-            display: flex;
-            justify-content: center;
-            margin-bottom: 4rem;
-        }
-        .main-menu ul {
-            list-style: none;
-            display: flex;
-            gap: 1rem;
-        }
-        .main-menu ul li {
-            transition: 0.3s;
-        }
-        .main-menu ul li:hover {
-            transform: scale(1.1);
-        }
-        .main-menu ul a {
-            text-decoration: none;
-            background: #1a1a1a;
-            color: #fff;
-            padding: 0.6rem 1rem;
-            border-radius: 4px;
-        }
-        .main-menu ul a:hover {
-            background: #2a2a2a;
-        }
-
-        /* VIDEO GRID */
-        .videos-section { margin-bottom: 100px; }
-
-        .video-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 3rem;
-        }
-
-        .video-item {
-            width: 100%;
-            aspect-ratio: 16/9;
-            background: #000;
-            position: relative;
-            cursor: pointer;
-            overflow: hidden;
-            box-shadow: 0 0 5px #0002;
-        }
-
-        .video-preview {
-            position: absolute;
-            inset: 0;
-            background-size: cover;
-            background-position: center;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .video-preview::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: rgba(0,0,0,0.25);
-        }
-
-        .play-icon {
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            background: #fff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 2;
-        }
-        .play-icon::after {
-            content: "";
-            border-left: 18px solid #000;
-            border-top: 11px solid transparent;
-            border-bottom: 11px solid transparent;
-            margin-left: 4px;
-        }
-
-        .video-item.playing .video-preview {
-            display: none;
-        }
-
-        .video-iframe-container {
-            position: absolute;
-            inset: 0;
-            display: none;
-        }
-
-        .video-item.playing .video-iframe-container {
-            display: block;
-        }
-
-        iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
-        }
-
-        .close-video {
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            width: 32px;
-            height: 32px;
-            background: rgba(0,0,0,0.6);
-            border-radius: 50%;
-            color: #fff;
-            font-size: 22px;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            z-index: 20;
-            cursor: pointer;
-        }
-
-        .video-item.playing .close-video {
-            display: flex;
-        }
-
-        /* CONTACT */
-        .contact-section {
-            padding: 60px 0;
-            border-top: 1px solid #eee;
-            text-align: center;
-        }
-        .contact-section h2 {
-            font-size: clamp(2rem, 5vw, 3rem);
-            margin-bottom: 2rem;
-        }
-
-        .contact-icons {
-            display: flex;
-            justify-content: center;
-            gap: 2.5rem;
-            margin-bottom: 25px;
-        }
-        .contact-icons a {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .contact-icons img {
-            width: 42px;
-            height: 42px;
-            opacity: 0.85;
-            transition: 0.25s;
-        }
-        .contact-icons img:hover {
-            opacity: 1;
-            transform: scale(1.1);
-        }
-
-        .contact-info p {
-            font-size: 1.2rem;
-            margin: 6px 0;
-        }
-        .contact-info a {
-            color: #2563eb;
-            text-decoration: none;
-        }
-        .contact-info a:hover { text-decoration: underline; }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <meta name="description" content="Portfolio of Oleksandr Sliesariev: motion design, AI video and practical production pipelines.">
+  <title>Oleksandr Sliesariev — Motion, AI Video &amp; Production Pipelines</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=3d-39-showreel">
 </head>
-
 <body>
-<div class="portfolio-container">
+  <a class="skip-link" href="#work" data-i18n="accessibility.skipToWork">Skip to work</a>
 
-    <h1 class="portfolio-title">OLEKSANDR SLIESARIEV</h1>
+  <header class="site-header" data-header>
+    <div class="cv-widget" role="group" aria-label="Curriculum vitae" data-i18n-aria="cv.group" data-cv-widget>
+      <button class="cv-widget-trigger" type="button" aria-label="Show CV options" data-i18n-aria="cv.toggleOpen" aria-expanded="false" aria-controls="cv-widget-actions" data-cv-widget-trigger>
+        <span class="section-kf cv-widget-kf" data-cv-keyframe aria-hidden="true"></span>
+        <span class="cv-widget-caption" aria-hidden="true">CV</span>
+      </button>
 
-    <div class="main-menu">
-        <ul>
-            <li><a href="#projects">PROJECTS</a></li>
-            <li><a href="#contact">CONTACT</a></li>
-        </ul>
+      <div class="cv-widget-actions" id="cv-widget-actions" aria-hidden="true" inert data-cv-widget-actions>
+        <a href="cv/Alex-Sliesariev-CV.pdf" target="_blank" rel="noopener" aria-label="Open CV in a new tab" data-i18n-aria="cv.viewAria">
+          <span data-i18n="cv.view">View CV</span><span aria-hidden="true">↗</span>
+        </a>
+        <a href="cv/Alex-Sliesariev-CV.pdf" download="Alex-Sliesariev-CV.pdf" aria-label="Download CV as PDF" data-i18n-aria="cv.downloadAria">
+          <span data-i18n="cv.download">Download CV</span><span aria-hidden="true">↓</span>
+        </a>
+      </div>
     </div>
 
-    <!-- PROJECTS -->
-    <h2 id="projects" style="margin-bottom:2rem;">PROJECTS</h2>
-
-    <div class="videos-section">
-        <div class="video-grid">
-
-            <!-- 10 видео (все без описаний) -->
-            <!-- Video 1 -->
-            <div class="video-item">
-                <div class="video-iframe-container">
-                    <iframe src="https://player.vimeo.com/video/1126781538?autopause=0"></iframe>
-                </div>
-                <div class="video-preview" style="background-image:url('https://vumbnail.com/1126781538.jpg');">
-                    <div class="play-icon"></div>
-                </div>
-                <div class="close-video">×</div>
-            </div>
-
-            <!-- Video 2 -->
-            <div class="video-item">
-                <div class="video-iframe-container">
-                    <iframe src="https://player.vimeo.com/video/1126781301?autopause=0"></iframe>
-                </div>
-                <div class="video-preview" style="background-image:url('https://vumbnail.com/1126781301.jpg');">
-                    <div class="play-icon"></div>
-                </div>
-                <div class="close-video">×</div>
-            </div>
-
-            <!-- Video 3 -->
-            <div class="video-item">
-                <div class="video-iframe-container">
-                    <iframe src="https://player.vimeo.com/video/1126781752?autopause=0"></iframe>
-                </div>
-                <div class="video-preview" style="background-image:url('https://vumbnail.com/1126781752.jpg');">
-                    <div class="play-icon"></div>
-                </div>
-                <div class="close-video">×</div>
-            </div>
-
-            <!-- Video 4 -->
-            <div class="video-item">
-                <div class="video-iframe-container">
-                    <iframe src="https://player.vimeo.com/video/1126781589?autopause=0"></iframe>
-                </div>
-                <div class="video-preview" style="background-image:url('https://vumbnail.com/1126781589.jpg');">
-                    <div class="play-icon"></div>
-                </div>
-                <div class="close-video">×</div>
-            </div>
-
-            <!-- Video 5 -->
-            <div class="video-item">
-                <div class="video-iframe-container">
-                    <iframe src="https://player.vimeo.com/video/1126782138?autopause=0"></iframe>
-                </div>
-                <div class="video-preview" style="background-image:url('https://vumbnail.com/1126782138.jpg');">
-                    <div class="play-icon"></div>
-                </div>
-                <div class="close-video">×</div>
-            </div>
-
-            <!-- Video 6 -->
-            <div class="video-item">
-                <div class="video-iframe-container">
-                    <iframe src="https://player.vimeo.com/video/1126782054?autopause=0"></iframe>
-                </div>
-                <div class="video-preview" style="background-image:url('https://vumbnail.com/1126782054.jpg');">
-                    <div class="play-icon"></div>
-                </div>
-                <div class="close-video">×</div>
-            </div>
-
-            <!-- Video 7 -->
-            <div class="video-item">
-                <div class="video-iframe-container">
-                    <iframe src="https://player.vimeo.com/video/1126782179?autopause=0"></iframe>
-                </div>
-                <div class="video-preview" style="background-image:url('https://vumbnail.com/1126782179.jpg');">
-                    <div class="play-icon"></div>
-                </div>
-                <div class="close-video">×</div>
-            </div>
-
-            <!-- Video 8 -->
-            <div class="video-item">
-                <div class="video-iframe-container">
-                    <iframe src="https://player.vimeo.com/video/1126782216?autopause=0"></iframe>
-                </div>
-                <div class="video-preview" style="background-image:url('https://vumbnail.com/1126782216.jpg');">
-                    <div class="play-icon"></div>
-                </div>
-                <div class="close-video">×</div>
-            </div>
-
-            <!-- Video 9 -->
-            <div class="video-item">
-                <div class="video-iframe-container">
-                    <iframe src="https://player.vimeo.com/video/1126782307?autopause=0"></iframe>
-                </div>
-                <div class="video-preview" style="background-image:url('https://vumbnail.com/1126782307.jpg');">
-                    <div class="play-icon"></div>
-                </div>
-                <div class="close-video">×</div>
-            </div>
-
-            <!-- Video 10 -->
-            <div class="video-item">
-                <div class="video-iframe-container">
-                    <iframe src="https://player.vimeo.com/video/1126782264?autopause=0"></iframe>
-                </div>
-                <div class="video-preview" style="background-image:url('https://vumbnail.com/1126782264.jpg');">
-                    <div class="play-icon"></div>
-                </div>
-                <div class="close-video">×</div>
-            </div>
-
+    <nav class="main-nav" aria-label="Primary navigation" data-i18n-aria="accessibility.primaryNavigation">
+      <div class="header-menu header-menu--work" data-header-menu>
+        <button class="header-menu-trigger" id="nav-work-trigger" type="button" aria-expanded="false" aria-controls="nav-work-menu" data-header-menu-trigger>
+          <span data-i18n="nav.work">Work</span>
+          <span class="header-menu-caret" aria-hidden="true">⌄</span>
+        </button>
+        <div class="header-menu-panel header-menu-panel--links" id="nav-work-menu" aria-labelledby="nav-work-trigger" aria-hidden="true" data-header-menu-panel>
+          <a href="#motion-work" data-i18n="hero.roles.motion">Motion design</a>
+          <a href="#ai-work" data-i18n="hero.roles.ai">AI video</a>
         </div>
+      </div>
+
+      <a class="main-nav-link" href="#pipeline" data-i18n="nav.pipeline">Pipeline</a>
+      <a class="main-nav-link" href="#about" data-i18n="nav.about">About</a>
+
+      <div class="header-menu header-menu--contact" data-header-menu>
+        <button class="header-menu-trigger" id="nav-contact-trigger" type="button" aria-expanded="false" aria-controls="nav-contact-menu" data-header-menu-trigger>
+          <span data-i18n="nav.contact">Contact</span>
+          <span class="header-menu-caret" aria-hidden="true">⌄</span>
+        </button>
+        <div class="header-menu-panel header-menu-panel--icons" id="nav-contact-menu" aria-labelledby="nav-contact-trigger" aria-hidden="true" data-header-menu-panel>
+          <a href="mailto:mail@alex-videoguy.com" aria-label="Email" data-i18n-aria="contact.labels.email">
+            <svg class="header-contact-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="7" width="24" height="18" rx="3"></rect><path d="m5.5 9 10.5 8L26.5 9"></path></svg>
+          </a>
+          <a href="tel:+33753889200" aria-label="Phone" data-i18n-aria="contact.labels.phone">
+            <svg class="header-contact-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="8" y="3" width="16" height="26" rx="4"></rect><path d="M13 7h6M13 25h6"></path></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/oleksandr-sliesariev/" target="_blank" rel="noreferrer" aria-label="LinkedIn" data-i18n-aria="contact.labels.linkedin">
+            <img src="icons/Linkedin.png" alt="">
+          </a>
+          <a href="https://www.upwork.com/freelancers/~013b0be54296b1527c?mp_source=share" target="_blank" rel="noreferrer" aria-label="Upwork" data-i18n-aria="contact.labels.upwork">
+            <img src="icons/Upwork.png" alt="">
+          </a>
+          <a href="https://t.me/AlexViGy" target="_blank" rel="noreferrer" aria-label="Telegram" data-i18n-aria="contact.labels.telegram">
+            <img src="icons/Telegram.png" alt="">
+          </a>
+          <a href="https://wa.me/33753889200" target="_blank" rel="noreferrer" aria-label="WhatsApp" data-i18n-aria="contact.labels.whatsapp">
+            <img class="header-whatsapp-icon" src="icons/WhatsApp.svg" alt="">
+          </a>
+        </div>
+      </div>
+
+    </nav>
+
+    <div class="language-switcher" role="group" aria-label="Language" data-i18n-aria="accessibility.language">
+      <button type="button" data-language="en" aria-pressed="true">EN</button>
+      <button type="button" data-language="fr" aria-pressed="false">FR</button>
+      <button type="button" data-language="uk" aria-pressed="false">UK</button>
+      <button type="button" data-language="ru" aria-pressed="false">RU</button>
     </div>
+  </header>
 
-    <!-- CONTACT -->
-   <div class="contact-section">
-    <h2 id="contact">CONTACT</h2>
+  <main id="top">
+    <canvas class="webgl-keyframes" data-webgl-keyframes aria-hidden="true"></canvas>
 
-    <div class="contact-icons">
+    <section class="hero" aria-labelledby="hero-title" data-hero>
+      <div class="hero-sticky">
+        <div class="hero-copy">
+          <p class="eyebrow" data-i18n="hero.eyebrow">Oleksandr Sliesariev</p>
+          <h1 id="hero-title" data-i18n="hero.title">Portfolio</h1>
+          <div class="hero-positioning">
+            <p class="hero-specialty" data-i18n="hero.specialty">Motion Designer &amp; AI Video Production Specialist</p>
+            <p class="hero-intro" data-i18n="hero.body">I combine visual direction, motion design and AI-assisted workflows to create films, campaigns and scalable production systems.</p>
+          </div>
+        </div>
 
-        <!-- TELEGRAM -->
-        <a href="https://t.me/AlexViGy" target="_blank" title="Telegram">
-            <img src="./icons/Telegram.png" alt="telegram">
+        <div class="section-kf hero-kf" data-section-kf="hero">
+          <div class="kf-rig" data-kf-rig aria-hidden="true">
+            <div class="kf-kick" data-kf-kick>
+              <span class="kf-piece kf-piece-left">
+                <span class="kf-articulation"><span class="kf-prism prism-left">
+                  <svg class="kf-face kf-face-front" viewBox="0 0 100 100"><path d="M6 50 L50 6 L94 50 Z"></path></svg>
+                  <svg class="kf-face kf-face-back" viewBox="0 0 100 100"><path d="M6 50 L50 6 L94 50 Z"></path></svg>
+                  <i class="kf-edge kf-edge-a"></i><i class="kf-edge kf-edge-b"></i><i class="kf-edge kf-edge-c"></i>
+                </span></span>
+              </span>
+              <span class="kf-piece kf-piece-right">
+                <span class="kf-articulation"><span class="kf-prism prism-right">
+                  <svg class="kf-face kf-face-front" viewBox="0 0 100 100"><path d="M6 50 L50 6 L94 50 Z"></path></svg>
+                  <svg class="kf-face kf-face-back" viewBox="0 0 100 100"><path d="M6 50 L50 6 L94 50 Z"></path></svg>
+                  <i class="kf-edge kf-edge-a"></i><i class="kf-edge kf-edge-b"></i><i class="kf-edge kf-edge-c"></i>
+                </span></span>
+              </span>
+            </div>
+          </div>
+          <ul class="hero-roles" aria-label="Disciplines" data-i18n-aria="accessibility.disciplines" data-hero-roles>
+            <li><a href="#motion-work" data-i18n="hero.roles.motion">Motion design</a></li>
+            <li><a href="#ai-work" data-i18n="hero.roles.ai">AI video</a></li>
+            <li><a href="#pipeline" data-i18n="hero.roles.pipeline">Production pipelines</a></li>
+          </ul>
+        </div>
+
+        <div class="hero-showreel" data-hero-showreel>
+          <span class="hero-showreel-label">Showreel</span>
+          <div class="hero-showreel-media" aria-hidden="true">
+            <img class="hero-showreel-poster" src="media/showreel-poster.jpg" alt="" width="640" height="800" decoding="async">
+            <video
+              data-hero-showreel-video
+              data-src="media/showreel.mp4"
+              muted
+              loop
+              playsinline
+              preload="none"
+              disablepictureinpicture></video>
+          </div>
+          <button class="hero-showreel-trigger" type="button" data-showreel-trigger aria-label="Showreel" aria-haspopup="dialog" hidden></button>
+        </div>
+
+        <a class="scroll-cue" href="#work">
+          <span data-i18n="hero.scroll">Scroll to explore</span>
+          <span aria-hidden="true">↓</span>
         </a>
+      </div>
+    </section>
 
-        <!-- LINKEDIN -->
-        <a href="https://www.linkedin.com/in/oleksandr-sliesariev/" target="_blank" title="LinkedIn">
-            <img src="./icons/Linkedin.png" alt="linkedin">
-        </a>
+    <section class="work" id="work" aria-labelledby="work-title" data-work-section>
+      <div class="work-heading-glass">
+        <h2 id="work-title" class="eyebrow" data-i18n="work.eyebrow">Works</h2>
+      </div>
 
-        <!-- UPWORK -->
-        <a href="https://www.upwork.com/freelancers/~YOUR_ID" target="_blank" title="Upwork">
-            <img src="./icons/Upwork.png" alt="upwork">
-        </a>
+      <article class="work-showcase" id="motion-work" aria-labelledby="motion-work-title" data-showcase="motion">
+        <header class="showcase-heading">
+          <span>01</span>
+          <div>
+            <h3 id="motion-work-title" data-i18n="work.motion.title">Motion Design</h3>
+            <p data-i18n="work.motion.body">Explainers, advertising and visual systems built around timing, clarity and craft.</p>
+          </div>
+          <div class="section-kf showcase-kf showcase-kf-motion" data-section-kf="motion" data-showcase-kf="motion" aria-hidden="true">
+            <div class="kf-rig" data-kf-rig><div class="kf-kick" data-kf-kick>
+              <span class="kf-piece kf-piece-top">
+              <span class="kf-articulation"><span class="kf-prism prism-top">
+                  <svg class="kf-face kf-face-front" viewBox="0 0 100 100"><path d="M6 50 L50 6 L94 50 Z"></path></svg>
+                  <svg class="kf-face kf-face-back" viewBox="0 0 100 100"><path d="M6 50 L50 6 L94 50 Z"></path></svg>
+                  <i class="kf-edge kf-edge-a"></i><i class="kf-edge kf-edge-b"></i><i class="kf-edge kf-edge-c"></i>
+                </span></span>
+              </span>
+              <span class="kf-piece kf-piece-bottom">
+              <span class="kf-articulation"><span class="kf-prism prism-bottom">
+                  <svg class="kf-face kf-face-front" viewBox="0 0 100 100"><path d="M6 50 L50 6 L94 50 Z"></path></svg>
+                  <svg class="kf-face kf-face-back" viewBox="0 0 100 100"><path d="M6 50 L50 6 L94 50 Z"></path></svg>
+                  <i class="kf-edge kf-edge-a"></i><i class="kf-edge kf-edge-b"></i><i class="kf-edge kf-edge-c"></i>
+                </span></span>
+              </span>
+            </div></div>
+          </div>
+        </header>
+        <div class="showcase-stage" data-showcase-stage="motion" aria-live="polite" aria-busy="true"></div>
+        <div class="showcase-gallery" data-showcase-gallery="motion" aria-label="Motion design project gallery" data-i18n-aria="accessibility.motionGallery"></div>
+      </article>
 
+      <article class="work-showcase" id="ai-work" aria-labelledby="ai-work-title" data-showcase="ai">
+        <header class="showcase-heading">
+          <span>02</span>
+          <div>
+            <h3 id="ai-work-title" data-i18n="work.ai.title">AI Video</h3>
+            <p data-i18n="work.ai.body">Films and campaigns shaped through image generation, iteration and production control.</p>
+          </div>
+          <div class="section-kf showcase-kf showcase-kf-ai" data-section-kf="ai" data-showcase-kf="ai" aria-hidden="true">
+            <div class="kf-rig" data-kf-rig><div class="kf-kick" data-kf-kick>
+              <span class="kf-piece kf-piece-top">
+                <span class="kf-articulation"><span class="kf-prism prism-top">
+                  <svg class="kf-face kf-face-front" viewBox="0 0 100 100"><path d="M6 50 L50 6 L94 50 Z"></path></svg>
+                  <svg class="kf-face kf-face-back" viewBox="0 0 100 100"><path d="M6 50 L50 6 L94 50 Z"></path></svg>
+                  <i class="kf-edge kf-edge-a"></i><i class="kf-edge kf-edge-b"></i><i class="kf-edge kf-edge-c"></i>
+                </span></span>
+              </span>
+              <span class="kf-piece kf-piece-bottom">
+                <span class="kf-articulation"><span class="kf-prism prism-bottom">
+                  <svg class="kf-face kf-face-front" viewBox="0 0 100 100"><path d="M6 50 L50 6 L94 50 Z"></path></svg>
+                  <svg class="kf-face kf-face-back" viewBox="0 0 100 100"><path d="M6 50 L50 6 L94 50 Z"></path></svg>
+                  <i class="kf-edge kf-edge-a"></i><i class="kf-edge kf-edge-b"></i><i class="kf-edge kf-edge-c"></i>
+                </span></span>
+              </span>
+            </div></div>
+          </div>
+        </header>
+        <div class="showcase-stage" data-showcase-stage="ai" aria-live="polite" aria-busy="true"></div>
+        <div class="showcase-gallery" data-showcase-gallery="ai" aria-label="AI video project gallery" data-i18n-aria="accessibility.aiGallery"></div>
+      </article>
+    </section>
+
+    <section class="pipeline" id="pipeline" aria-labelledby="pipeline-title" data-pipeline-section>
+      <div class="pipeline-story" data-pipeline-story>
+        <div class="pipeline-sticky">
+          <div class="pipeline-heading">
+            <div class="pipeline-heading-copy pipeline-copy-with-accent">
+              <svg class="pipeline-accent pipeline-accent-diamond" viewBox="0 0 52 100" aria-hidden="true">
+                <path d="M48 6 L48 94 L4 50 Z"></path>
+              </svg>
+              <div>
+                <p class="eyebrow" data-i18n="pipeline.eyebrow">Pipeline principle</p>
+                <h2 id="pipeline-title" data-i18n="pipeline.title">AI-Powered Production Pipelines</h2>
+              </div>
+            </div>
+            <div class="pipeline-intro pipeline-copy-with-accent">
+              <svg class="pipeline-accent pipeline-accent-hourglass" viewBox="0 0 52 100" aria-hidden="true">
+                <path d="M4 10 L48 10 L4 50 Z M4 50 L48 90 L4 90 Z"></path>
+              </svg>
+              <p class="pipeline-subtitle" data-i18n="pipeline.subtitle">I organize complex creative processes and improve them using practical combinations of AI, templates, scripts and everyday tools.</p>
+            </div>
+          </div>
+
+          <div class="pipeline-viewport" aria-label="Example creative production pipeline" data-i18n-aria="accessibility.pipelineDiagram">
+            <div class="pipeline-track" data-pipeline-track>
+              <svg class="pipeline-connectors" viewBox="0 0 1000 90" preserveAspectRatio="none" aria-hidden="true">
+                <line data-pipeline-connector pathLength="1" x1="140" y1="42" x2="260" y2="42"></line>
+                <line data-pipeline-connector pathLength="1" x1="340" y1="42" x2="460" y2="42"></line>
+                <line data-pipeline-connector pathLength="1" x1="540" y1="42" x2="660" y2="42"></line>
+                <line data-pipeline-connector pathLength="1" x1="740" y1="42" x2="860" y2="42"></line>
+              </svg>
+              <ol class="pipeline-nodes">
+              <li data-pipeline-node style="--stage-color:#c79a2b">
+                <button class="stage-toggle" type="button" data-pipeline-details-toggle aria-expanded="false" aria-controls="pipeline-stage-details" tabindex="-1">
+                  <span class="stage-symbol" aria-hidden="true"><span class="stage-rig" data-stage-rig>
+                    <span class="stage-piece stage-piece-left"><span class="kf-articulation"><span class="kf-prism prism-left"><svg class="kf-face kf-face-front" viewBox="0 0 100 100"><path d="M6 50 L50 6 L94 50 Z"></path></svg><svg class="kf-face kf-face-back" viewBox="0 0 100 100"><path d="M6 50 L50 6 L94 50 Z"></path></svg><i class="kf-edge kf-edge-a"></i><i class="kf-edge kf-edge-b"></i><i class="kf-edge kf-edge-c"></i></span></span></span>
+                    <span class="stage-piece stage-piece-right"><span class="kf-articulation"><span class="kf-prism prism-right"><svg class="kf-face kf-face-front" viewBox="0 0 100 100"><path d="M6 50 L50 6 L94 50 Z"></path></svg><svg class="kf-face kf-face-back" viewBox="0 0 100 100"><path d="M6 50 L50 6 L94 50 Z"></path></svg><i class="kf-edge kf-edge-a"></i><i class="kf-edge kf-edge-b"></i><i class="kf-edge kf-edge-c"></i></span></span></span>
+                  </span></span>
+                  <span class="stage-number">01</span>
+                  <strong id="pipeline-title-analyze" data-i18n="pipeline.steps.analyze">Analyze</strong>
+                </button>
+                <p class="stage-detail" data-i18n="pipeline.details.analyze">Task, goals and constraints</p>
+                <div class="pipeline-stage-more" id="pipeline-details-analyze" data-pipeline-details-source aria-hidden="true" inert hidden>
+                  <p class="pipeline-stage-concepts" data-i18n="pipeline.concepts.analyze">AI assistants · Research · Briefing · Process mapping</p>
+                  <ul class="pipeline-stage-tools" aria-label="Typical tools" data-i18n-aria="pipeline.toolListLabel">
+                    <li class="pipeline-tool" data-tool="ChatGPT"><img src="icons/tools/chatgpt.svg" alt="ChatGPT" width="24" height="24" loading="lazy" decoding="async"></li>
+                    <li class="pipeline-tool" data-tool="Claude"><img src="icons/tools/claude.svg" alt="Claude" width="24" height="24" loading="lazy" decoding="async"></li>
+                    <li class="pipeline-tool" data-tool="Perplexity"><img src="icons/tools/perplexity.svg" alt="Perplexity" width="24" height="24" loading="lazy" decoding="async"></li>
+                    <li class="pipeline-tool" data-tool="Miro"><img src="icons/tools/miro.svg" alt="Miro" width="24" height="24" loading="lazy" decoding="async"></li>
+                    <li class="pipeline-tool" data-tool="FigJam"><img src="icons/tools/figjam.svg" alt="FigJam" width="24" height="24" loading="lazy" decoding="async"></li>
+                  </ul>
+                </div>
+              </li>
+              <li data-pipeline-node style="--stage-color:#637ab5">
+                <button class="stage-toggle" type="button" data-pipeline-details-toggle aria-expanded="false" aria-controls="pipeline-stage-details" tabindex="-1">
+                  <span class="stage-symbol" aria-hidden="true"><span class="stage-rig" data-stage-rig>
+                    <span class="stage-piece stage-piece-left"><span class="kf-articulation"><span class="kf-prism prism-left"><svg class="kf-face kf-face-front" viewBox="0 0 100 100"><path d="M6 50 L50 6 L94 50 Z"></path></svg><svg class="kf-face kf-face-back" viewBox="0 0 100 100"><path d="M6 50 L50 6 L94 50 Z"></path></svg><i class="kf-edge kf-edge-a"></i><i class="kf-edge kf-edge-b"></i><i class="kf-edge kf-edge-c"></i></span></span></span>
+                    <span class="stage-piece stage-piece-right"><span class="kf-articulation"><span class="kf-prism prism-right"><svg class="kf-face kf-face-front" viewBox="0 0 100 100"><path d="M6 50 L50 6 L94 50 Z"></path></svg><svg class="kf-face kf-face-back" viewBox="0 0 100 100"><path d="M6 50 L50 6 L94 50 Z"></path></svg><i class="kf-edge kf-edge-a"></i><i class="kf-edge kf-edge-b"></i><i class="kf-edge kf-edge-c"></i></span></span></span>
+                  </span></span>
+                  <span class="stage-number">02</span>
+                  <strong id="pipeline-title-organize" data-i18n="pipeline.steps.organize">Organize</strong>
+                </button>
+                <p class="stage-detail" data-i18n="pipeline.details.organize">Clear stages and process structure</p>
+                <div class="pipeline-stage-more" id="pipeline-details-organize" data-pipeline-details-source aria-hidden="true" inert hidden>
+                  <p class="pipeline-stage-concepts" data-i18n="pipeline.concepts.organize">Spreadsheets · Databases · Project management</p>
+                  <ul class="pipeline-stage-tools" aria-label="Typical tools" data-i18n-aria="pipeline.toolListLabel">
+                    <li class="pipeline-tool" data-tool="Google Sheets"><img src="icons/tools/google-sheets.svg" alt="Google Sheets" width="24" height="24" loading="lazy" decoding="async"></li>
+                    <li class="pipeline-tool" data-tool="Airtable"><img src="icons/tools/airtable.svg" alt="Airtable" width="24" height="24" loading="lazy" decoding="async"></li>
+                    <li class="pipeline-tool" data-tool="Notion"><img src="icons/tools/notion.svg" alt="Notion" width="24" height="24" loading="lazy" decoding="async"></li>
+                    <li class="pipeline-tool" data-tool="ClickUp"><img src="icons/tools/clickup.png" alt="ClickUp" width="24" height="24" loading="lazy" decoding="async"></li>
+                    <li class="pipeline-tool" data-tool="Asana"><img src="icons/tools/asana.svg" alt="Asana" width="24" height="24" loading="lazy" decoding="async"></li>
+                  </ul>
+                </div>
+              </li>
+              <li data-pipeline-node style="--stage-color:#b77865">
+                <button class="stage-toggle" type="button" data-pipeline-details-toggle aria-expanded="false" aria-controls="pipeline-stage-details" tabindex="-1">
+                  <span class="stage-symbol" aria-hidden="true"><span class="stage-rig" data-stage-rig>
+                    <span class="stage-piece stage-piece-left"><span class="kf-articulation"><span class="kf-prism prism-left"><svg class="kf-face kf-face-front" viewBox="0 0 100 100"><path d="M6 50 L50 6 L94 50 Z"></path></svg><svg class="kf-face kf-face-back" viewBox="0 0 100 100"><path d="M6 50 L50 6 L94 50 Z"></path></svg><i class="kf-edge kf-edge-a"></i><i class="kf-edge kf-edge-b"></i><i class="kf-edge kf-edge-c"></i></span></span></span>
+                    <span class="stage-piece stage-piece-right"><span class="kf-articulation"><span class="kf-prism prism-right"><svg class="kf-face kf-face-front" viewBox="0 0 100 100"><path d="M6 50 L50 6 L94 50 Z"></path></svg><svg class="kf-face kf-face-back" viewBox="0 0 100 100"><path d="M6 50 L50 6 L94 50 Z"></path></svg><i class="kf-edge kf-edge-a"></i><i class="kf-edge kf-edge-b"></i><i class="kf-edge kf-edge-c"></i></span></span></span>
+                  </span></span>
+                  <span class="stage-number">03</span>
+                  <strong id="pipeline-title-connect" data-i18n="pipeline.steps.connect">Connect</strong>
+                </button>
+                <p class="stage-detail" data-i18n="pipeline.details.connect">Tools, templates and AI</p>
+                <div class="pipeline-stage-more" id="pipeline-details-connect" data-pipeline-details-source aria-hidden="true" inert hidden>
+                  <p class="pipeline-stage-concepts" data-i18n="pipeline.concepts.connect">AI systems · Automation · Databases · Creative software</p>
+                  <ul class="pipeline-stage-tools" aria-label="Typical tools" data-i18n-aria="pipeline.toolListLabel">
+                    <li class="pipeline-tool" data-tool="Claude"><img src="icons/tools/claude.svg" alt="Claude" width="24" height="24" loading="lazy" decoding="async"></li>
+                    <li class="pipeline-tool" data-tool="Make.com"><img src="icons/tools/make.jpg" alt="Make.com" width="24" height="24" loading="lazy" decoding="async"></li>
+                    <li class="pipeline-tool" data-tool="n8n"><img src="icons/tools/n8n.svg" alt="n8n" width="24" height="24" loading="lazy" decoding="async"></li>
+                    <li class="pipeline-tool" data-tool="Airtable"><img src="icons/tools/airtable.svg" alt="Airtable" width="24" height="24" loading="lazy" decoding="async"></li>
+                    <li class="pipeline-tool" data-tool="After Effects"><img src="icons/tools/after-effects.svg" alt="After Effects" width="24" height="24" loading="lazy" decoding="async"></li>
+                  </ul>
+                </div>
+              </li>
+              <li data-pipeline-node style="--stage-color:#708e7d">
+                <button class="stage-toggle" type="button" data-pipeline-details-toggle aria-expanded="false" aria-controls="pipeline-stage-details" tabindex="-1">
+                  <span class="stage-symbol" aria-hidden="true"><span class="stage-rig" data-stage-rig>
+                    <span class="stage-piece stage-piece-left"><span class="kf-articulation"><span class="kf-prism prism-left"><svg class="kf-face kf-face-front" viewBox="0 0 100 100"><path d="M6 50 L50 6 L94 50 Z"></path></svg><svg class="kf-face kf-face-back" viewBox="0 0 100 100"><path d="M6 50 L50 6 L94 50 Z"></path></svg><i class="kf-edge kf-edge-a"></i><i class="kf-edge kf-edge-b"></i><i class="kf-edge kf-edge-c"></i></span></span></span>
+                    <span class="stage-piece stage-piece-right"><span class="kf-articulation"><span class="kf-prism prism-right"><svg class="kf-face kf-face-front" viewBox="0 0 100 100"><path d="M6 50 L50 6 L94 50 Z"></path></svg><svg class="kf-face kf-face-back" viewBox="0 0 100 100"><path d="M6 50 L50 6 L94 50 Z"></path></svg><i class="kf-edge kf-edge-a"></i><i class="kf-edge kf-edge-b"></i><i class="kf-edge kf-edge-c"></i></span></span></span>
+                  </span></span>
+                  <span class="stage-number">04</span>
+                  <strong id="pipeline-title-optimize" data-i18n="pipeline.steps.optimize">Optimize</strong>
+                </button>
+                <p class="stage-detail" data-i18n="pipeline.details.optimize">Reduce repetitive manual work</p>
+                <div class="pipeline-stage-more" id="pipeline-details-optimize" data-pipeline-details-source aria-hidden="true" inert hidden>
+                  <p class="pipeline-stage-concepts" data-i18n="pipeline.concepts.optimize">Templates · Batch production · Scripting · Quality control</p>
+                  <ul class="pipeline-stage-tools" aria-label="Typical tools" data-i18n-aria="pipeline.toolListLabel">
+                    <li class="pipeline-tool" data-tool="After Effects"><img src="icons/tools/after-effects.svg" alt="After Effects" width="24" height="24" loading="lazy" decoding="async"></li>
+                    <li class="pipeline-tool" data-tool="Canva"><img src="icons/tools/canva.jpg" alt="Canva" width="24" height="24" loading="lazy" decoding="async"></li>
+                    <li class="pipeline-tool" data-tool="Adobe Express"><img src="icons/tools/adobe-express.png" alt="Adobe Express" width="24" height="24" loading="lazy" decoding="async"></li>
+                    <li class="pipeline-tool" data-tool="Python"><img src="icons/tools/python.svg" alt="Python" width="24" height="24" loading="lazy" decoding="async"></li>
+                    <li class="pipeline-tool" data-tool="Frame.io"><img src="icons/tools/frameio.png" alt="Frame.io" width="24" height="24" loading="lazy" decoding="async"></li>
+                  </ul>
+                </div>
+              </li>
+              <li data-pipeline-node style="--stage-color:#89749a">
+                <button class="stage-toggle" type="button" data-pipeline-details-toggle aria-expanded="false" aria-controls="pipeline-stage-details" tabindex="-1">
+                  <span class="stage-symbol" aria-hidden="true"><span class="stage-rig" data-stage-rig>
+                    <span class="stage-piece stage-piece-left"><span class="kf-articulation"><span class="kf-prism prism-left"><svg class="kf-face kf-face-front" viewBox="0 0 100 100"><path d="M6 50 L50 6 L94 50 Z"></path></svg><svg class="kf-face kf-face-back" viewBox="0 0 100 100"><path d="M6 50 L50 6 L94 50 Z"></path></svg><i class="kf-edge kf-edge-a"></i><i class="kf-edge kf-edge-b"></i><i class="kf-edge kf-edge-c"></i></span></span></span>
+                    <span class="stage-piece stage-piece-right"><span class="kf-articulation"><span class="kf-prism prism-right"><svg class="kf-face kf-face-front" viewBox="0 0 100 100"><path d="M6 50 L50 6 L94 50 Z"></path></svg><svg class="kf-face kf-face-back" viewBox="0 0 100 100"><path d="M6 50 L50 6 L94 50 Z"></path></svg><i class="kf-edge kf-edge-a"></i><i class="kf-edge kf-edge-b"></i><i class="kf-edge kf-edge-c"></i></span></span></span>
+                  </span></span>
+                  <span class="stage-number">05</span>
+                  <strong id="pipeline-title-deliver" data-i18n="pipeline.steps.deliver">Deliver</strong>
+                </button>
+                <p class="stage-detail" data-i18n="pipeline.details.deliver">A practical working workflow</p>
+                <div class="pipeline-stage-more" id="pipeline-details-deliver" data-pipeline-details-source aria-hidden="true" inert hidden>
+                  <p class="pipeline-stage-concepts" data-i18n="pipeline.concepts.deliver">Documentation · Collaboration · Asset management · Handover</p>
+                  <ul class="pipeline-stage-tools" aria-label="Typical tools" data-i18n-aria="pipeline.toolListLabel">
+                    <li class="pipeline-tool" data-tool="Notion"><img src="icons/tools/notion.svg" alt="Notion" width="24" height="24" loading="lazy" decoding="async"></li>
+                    <li class="pipeline-tool" data-tool="ClickUp"><img src="icons/tools/clickup.png" alt="ClickUp" width="24" height="24" loading="lazy" decoding="async"></li>
+                    <li class="pipeline-tool" data-tool="Google Drive"><img src="icons/tools/google-drive.svg" alt="Google Drive" width="24" height="24" loading="lazy" decoding="async"></li>
+                    <li class="pipeline-tool" data-tool="Frame.io"><img src="icons/tools/frameio.png" alt="Frame.io" width="24" height="24" loading="lazy" decoding="async"></li>
+                    <li class="pipeline-tool" data-tool="Loom"><img src="icons/tools/loom.svg" alt="Loom" width="24" height="24" loading="lazy" decoding="async"></li>
+                  </ul>
+                </div>
+              </li>
+              </ol>
+            </div>
+            <div class="pipeline-details-zone" id="pipeline-stage-details" data-pipeline-details aria-live="polite" aria-atomic="true" aria-hidden="true" inert>
+              <div class="pipeline-details-concepts pipeline-copy-with-accent">
+                <svg class="pipeline-accent pipeline-accent-diamond" viewBox="0 0 52 100" aria-hidden="true">
+                  <path d="M48 6 L48 94 L4 50 Z"></path>
+                </svg>
+                <p data-pipeline-details-concepts></p>
+              </div>
+              <div class="pipeline-details-tools pipeline-copy-with-accent">
+                <svg class="pipeline-accent pipeline-accent-hourglass" viewBox="0 0 52 100" aria-hidden="true">
+                  <path d="M4 10 L48 10 L4 50 Z M4 50 L48 90 L4 90 Z"></path>
+                </svg>
+                <ul class="pipeline-stage-tools" data-pipeline-details-tools aria-label="Typical tools" data-i18n-aria="pipeline.toolListLabel"></ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="pipeline-scroll-status" aria-hidden="true">
+            <span data-i18n="pipeline.scrollHint">Scroll to build the system</span>
+            <span class="pipeline-progress-line"><i></i></span>
+            <span data-pipeline-percent>00</span>
+          </div>
+        </div>
+      </div>
+      <div class="pipeline-uses" aria-label="Pipeline applications" data-i18n-aria="accessibility.pipelineApplications" data-pipeline-uses>
+        <div class="pipeline-use-grid" data-pipeline-use-grid>
+          <article data-pipeline-use-card><span>01</span><h3 data-i18n="pipeline.uses.ai.title">AI Video Production</h3><p data-i18n="pipeline.uses.ai.body">Characters, scenes, storyboards and generation workflows.</p></article>
+          <article data-pipeline-use-card><span>02</span><h3 data-i18n="pipeline.uses.scale.title">Scalable Content</h3><p data-i18n="pipeline.uses.scale.body">Template-based production for large sets of video variations.</p></article>
+          <article data-pipeline-use-card><span>03</span><h3 data-i18n="pipeline.uses.automation.title">Custom Automation</h3><p data-i18n="pipeline.uses.automation.body">Connected tools, structured data and repeatable production processes.</p></article>
+        </div>
+        <p class="pipeline-principle-note" data-i18n="pipeline.usesIntro">The same principle adapts to different production needs without forcing every project into one rigid setup.</p>
+      </div>
+    </section>
+
+    <section class="about section" id="about" aria-labelledby="about-title" data-about-section>
+      <div class="about-copy">
+        <h2 id="about-title" class="eyebrow" data-i18n="about.eyebrow">About</h2>
+        <p class="about-lead" data-i18n="about.body">I’m based near Paris and have spent the past six years working in video production. My experience connects motion, filmmaking, AI-assisted production and the systems that make complex projects clear and repeatable.</p>
+      </div>
+      <div class="section-kf about-kf" data-section-kf="about" aria-hidden="true">
+        <div class="kf-rig" data-kf-rig><div class="kf-kick" data-kf-kick>
+          <span class="kf-piece kf-piece-left">
+            <span class="kf-articulation"><span class="kf-prism prism-left">
+              <svg class="kf-face kf-face-front" viewBox="0 0 100 100"><path d="M6 50 L50 6 L94 50 Z"></path></svg>
+              <svg class="kf-face kf-face-back" viewBox="0 0 100 100"><path d="M6 50 L50 6 L94 50 Z"></path></svg>
+              <i class="kf-edge kf-edge-a"></i><i class="kf-edge kf-edge-b"></i><i class="kf-edge kf-edge-c"></i>
+            </span></span>
+          </span>
+          <span class="kf-piece kf-piece-right">
+            <span class="kf-articulation"><span class="kf-prism prism-right">
+              <svg class="kf-face kf-face-front" viewBox="0 0 100 100"><path d="M6 50 L50 6 L94 50 Z"></path></svg>
+              <svg class="kf-face kf-face-back" viewBox="0 0 100 100"><path d="M6 50 L50 6 L94 50 Z"></path></svg>
+              <i class="kf-edge kf-edge-a"></i><i class="kf-edge kf-edge-b"></i><i class="kf-edge kf-edge-c"></i>
+            </span></span>
+          </span>
+        </div></div>
+      </div>
+    </section>
+
+    <section class="contact section" id="contact" aria-labelledby="contact-title">
+      <div class="contact-copy">
+        <p class="eyebrow" data-i18n="contact.eyebrow">Contact</p>
+        <h2 id="contact-title" data-i18n="contact.title">Let’s discuss your next project.</h2>
+        <p data-i18n="contact.body">For roles, freelance work, collaborations and pipeline projects.</p>
+      </div>
+
+      <div class="section-kf contact-kf" data-section-kf="contact" data-contact-kf aria-hidden="true">
+        <div class="kf-rig" data-kf-rig><div class="kf-kick" data-kf-kick>
+          <span class="kf-piece kf-piece-top" data-contact-pointer>
+            <span class="kf-articulation"><span class="kf-prism prism-bottom">
+              <svg class="kf-face kf-face-front" viewBox="0 0 100 100"><path d="M6 50 L50 6 L94 50 Z"></path></svg>
+              <svg class="kf-face kf-face-back" viewBox="0 0 100 100"><path d="M6 50 L50 6 L94 50 Z"></path></svg>
+              <i class="kf-edge kf-edge-a"></i><i class="kf-edge kf-edge-b"></i><i class="kf-edge kf-edge-c"></i>
+            </span></span>
+          </span>
+          <span class="kf-piece kf-piece-bottom">
+            <span class="kf-articulation"><span class="kf-prism prism-top">
+              <svg class="kf-face kf-face-front" viewBox="0 0 100 100"><path d="M6 50 L50 6 L94 50 Z"></path></svg>
+              <svg class="kf-face kf-face-back" viewBox="0 0 100 100"><path d="M6 50 L50 6 L94 50 Z"></path></svg>
+              <i class="kf-edge kf-edge-a"></i><i class="kf-edge kf-edge-b"></i><i class="kf-edge kf-edge-c"></i>
+            </span></span>
+          </span>
+        </div></div>
+      </div>
+
+      <ul class="contact-list">
+        <li>
+          <a href="mailto:mail@alex-videoguy.com" data-contact-link>
+            <svg class="contact-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="7" width="24" height="18" rx="3"></rect><path d="m5.5 9 10.5 8L26.5 9"></path><path d="m5.5 23 7.7-7M26.5 23l-7.7-7"></path></svg>
+            <span><small data-i18n="contact.labels.email">Email</small>mail@alex-videoguy.com</span>
+          </a>
+        </li>
+        <li>
+          <a href="tel:+33753889200" data-contact-link>
+            <svg class="contact-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="8" y="3" width="16" height="26" rx="4"></rect><path d="M13 7h6M13 25h6"></path><circle cx="16" cy="21" r="1"></circle></svg>
+            <span><small data-i18n="contact.labels.phone">Phone</small>+33 7 53 88 92 00</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.linkedin.com/in/oleksandr-sliesariev/" target="_blank" rel="noreferrer" data-contact-link>
+            <img src="icons/Linkedin.png" alt="">
+            <span><small data-i18n="contact.labels.linkedin">LinkedIn</small>Oleksandr Sliesariev</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.upwork.com/freelancers/~013b0be54296b1527c?mp_source=share" target="_blank" rel="noreferrer" data-contact-link>
+            <img src="icons/Upwork.png" alt="">
+            <span><small data-i18n="contact.labels.upwork">Upwork</small><span data-i18n="contact.upworkPending">Alex on Upwork</span></span>
+          </a>
+        </li>
+        <li>
+          <a href="https://t.me/AlexViGy" target="_blank" rel="noreferrer" data-contact-link>
+            <img src="icons/Telegram.png" alt="">
+            <span><small data-i18n="contact.labels.telegram">Telegram</small>@AlexViGy</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://wa.me/33753889200" target="_blank" rel="noreferrer" data-contact-link>
+            <img class="whatsapp-icon" src="icons/WhatsApp.svg" alt="">
+            <span><small data-i18n="contact.labels.whatsapp">WhatsApp</small>+33 7 53 88 92 00</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="contact-cv" role="group" aria-label="Curriculum vitae" data-i18n-aria="cv.group">
+        <div class="contact-cv-title">
+          <svg class="contact-icon contact-cv-icon" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M8 3.5h10.5L24 9v19.5H8z"></path>
+            <path d="M18.5 3.5V9H24M12 14h8M12 18h8M12 22h5"></path>
+          </svg>
+          <small>CV</small>
+        </div>
+        <div class="contact-cv-actions">
+          <a href="cv/Alex-Sliesariev-CV.pdf" target="_blank" rel="noopener" aria-label="View CV" data-i18n-aria="cv.viewAria">
+            <span data-i18n="cv.view">View CV</span><span aria-hidden="true">↗</span>
+          </a>
+          <a href="cv/Alex-Sliesariev-CV.pdf" download="Alex-Sliesariev-CV.pdf" aria-label="Download CV" data-i18n-aria="cv.downloadAria">
+            <span data-i18n="cv.download">Download CV</span><span aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span data-current-year></span> Oleksandr Sliesariev</p>
+    <a href="#top" data-i18n="footer.backToTop">Back to top ↑</a>
+  </footer>
+
+  <dialog class="showreel-dialog" data-showreel-dialog aria-label="Showreel">
+    <button class="showreel-close" type="button" data-showreel-close aria-label="Close showreel">×</button>
+    <div class="showreel-dialog-media" data-showreel-media></div>
+  </dialog>
+
+  <dialog class="project-dialog" data-project-dialog aria-labelledby="dialog-title">
+    <div class="dialog-shell">
+      <button class="dialog-close" type="button" data-dialog-close aria-label="Close project" data-i18n-aria="accessibility.closeProject">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <path data-dialog-morph d="M50 6 L50 6 L94 50 L50 94 L50 94 L6 50 Z"></path>
+        </svg>
+        <span aria-hidden="true">×</span>
+      </button>
+
+      <div class="dialog-media" data-dialog-media>
+        <div class="video-loading" data-i18n="dialog.loading">Loading video…</div>
+      </div>
+
+      <article class="dialog-copy">
+        <div class="dialog-tags" data-dialog-tags></div>
+        <h2 id="dialog-title" data-dialog-title></h2>
+        <p class="dialog-short" data-dialog-short></p>
+        <p class="dialog-full" data-dialog-full></p>
+        <dl class="project-meta">
+          <div>
+            <dt data-i18n="dialog.role">Role</dt>
+            <dd data-dialog-role></dd>
+          </div>
+          <div data-dialog-pipeline-row>
+            <dt data-i18n="dialog.pipeline">Pipeline</dt>
+            <dd data-dialog-pipeline></dd>
+          </div>
+          <div data-dialog-year-row>
+            <dt data-i18n="dialog.year">Year</dt>
+            <dd data-dialog-year></dd>
+          </div>
+        </dl>
+      </article>
     </div>
+  </dialog>
 
-    <div class="contact-info">
-        <p>Email: <a href="mailto:mail@alex-videoguy.com">mail@alex-videoguy.com</a></p>
-        <p>Phone: <a href="tel:+33753889200">+33 7 53 88 92 00</a></p>
-    </div>
-
-</div>
-
-
-<script src="https://player.vimeo.com/api/player.js"></script>
-
-<script>
-    const items = document.querySelectorAll(".video-item");
-    const players = [];
-
-    items.forEach((item, index) => {
-        const iframe = item.querySelector("iframe");
-        if (iframe) {
-            players[index] = new Vimeo.Player(iframe);
-        }
-
-        item.addEventListener("click", () => {
-            items.forEach((other, i) => {
-                if (other !== item) {
-                    other.classList.remove("playing");
-                    if (players[i]) players[i].pause();
-                }
-            });
-
-            item.classList.add("playing");
-            if (players[index]) players[index].play();
-        });
-
-        const closeBtn = item.querySelector(".close-video");
-        closeBtn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            item.classList.remove("playing");
-            if (players[index]) players[index].pause();
-        });
-    });
-
-    document.addEventListener("click", (e) => {
-        if (!e.target.closest(".video-item")) {
-            items.forEach((item, i) => {
-                item.classList.remove("playing");
-                if (players[i]) players[i].pause();
-            });
-        }
-    });
-</script>
-
+  <noscript>
+    <p class="noscript-message">JavaScript is required to load the project list and Vimeo player.</p>
+  </noscript>
+  <script src="keyframes-3d.js?v=3d-39" defer></script>
+  <script src="app.js?v=3d-39-showreel" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js" data-three-runtime async></script>
 </body>
 </html>
