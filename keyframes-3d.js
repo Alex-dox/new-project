@@ -720,10 +720,12 @@
       }
       const linkBox = localBox(link, stageMap.contact.parent);
       if (!linkBox) return { x: 0, y: 0, scale: 1 };
+      const keyframeCenterX = contact.localBox.left + contact.localBox.width / 2;
       const keyframeCenterY = contact.localBox.top + contact.localBox.height / 2;
+      const linkRight = linkBox.left + linkBox.width;
       const linkCenterY = linkBox.top + linkBox.height / 2;
       return {
-        x: 1.02,
+        x: (linkRight + 18 - keyframeCenterX) / contact.scale - 2 * (1 - CONTACT_FOLLOW_SCALE),
         y: -(linkCenterY - keyframeCenterY) / contact.scale,
         scale: CONTACT_FOLLOW_SCALE
       };

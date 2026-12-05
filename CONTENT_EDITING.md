@@ -3,9 +3,9 @@
 Edit projects in the [Projects table](https://airtable.com/appwkIprRtZWkDldP/tbleu9cMzwlJOVQuO/viwoBXzZ6RN55dFMV). Use the language-specific fields for titles, short descriptions and full descriptions. The site falls back to English when a translation is blank.
 
 - Use a Vimeo watch or embed URL. For an unlisted video, keep its privacy hash. A Vimeo Review link belongs to the review workflow and is not an embed URL.
-- For a project, set **Technique** to **Motion**, **AI** or **Hybrid**. Hybrid projects appear in both galleries. Use **Order** to control ordering within featured and regular projects.
+- For a project, set **Technique** to **Motion**, **AI** or **Hybrid**. Hybrid projects appear in both galleries. Each gallery sorts by **Order** (lowest first), independently of the visible table sort. Blank values appear last; tied values keep their Airtable view order. **Featured** does not change this ordering.
 - Use **Published** to show or hide a project. Drafts are excluded from the generated site. Deleting a record also removes it from the next successful build.
-- To manage the hero reel, add the **Showreel** choice to **Content Type**, then use it on one published row with a Vimeo URL. The bundled reel remains the fallback when no Airtable showreel is published.
+- To manage the hero reel, set **Content Type** to **Showreel** on one published row with a Vimeo URL.
 
 ## Local verification and publishing
 

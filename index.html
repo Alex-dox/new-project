@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=3d-39-showreel">
+  <link rel="stylesheet" href="styles.css?v=contacts-icons">
 </head>
 <body>
   <a class="skip-link" href="#work" data-i18n="accessibility.skipToWork">Skip to work</a>
@@ -23,10 +23,10 @@
       </button>
 
       <div class="cv-widget-actions" id="cv-widget-actions" aria-hidden="true" inert data-cv-widget-actions>
-        <a href="cv/Alex-Sliesariev-CV.pdf" target="_blank" rel="noopener" aria-label="Open CV in a new tab" data-i18n-aria="cv.viewAria">
+        <a href="cv/Alex-Sliesariev-CV.pdf" data-cv-link target="_blank" rel="noopener" aria-label="Open CV in a new tab" data-i18n-aria="cv.viewAria">
           <span data-i18n="cv.view">View CV</span><span aria-hidden="true">↗</span>
         </a>
-        <a href="cv/Alex-Sliesariev-CV.pdf" download="Alex-Sliesariev-CV.pdf" aria-label="Download CV as PDF" data-i18n-aria="cv.downloadAria">
+        <a href="cv/Alex-Sliesariev-CV.pdf" data-cv-link download="Alex_Sliesariev_CV_En.pdf" aria-label="Download CV as PDF" data-i18n-aria="cv.downloadAria">
           <span data-i18n="cv.download">Download CV</span><span aria-hidden="true">↓</span>
         </a>
       </div>
@@ -53,14 +53,14 @@
           <span class="header-menu-caret" aria-hidden="true">⌄</span>
         </button>
         <div class="header-menu-panel header-menu-panel--icons" id="nav-contact-menu" aria-labelledby="nav-contact-trigger" aria-hidden="true" data-header-menu-panel>
-          <a href="mailto:mail@alex-videoguy.com" aria-label="Email" data-i18n-aria="contact.labels.email">
+          <a href="mailto:mail@alex-action.com" aria-label="Email" data-i18n-aria="contact.labels.email">
             <svg class="header-contact-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="7" width="24" height="18" rx="3"></rect><path d="m5.5 9 10.5 8L26.5 9"></path></svg>
           </a>
           <a href="tel:+33753889200" aria-label="Phone" data-i18n-aria="contact.labels.phone">
             <svg class="header-contact-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="8" y="3" width="16" height="26" rx="4"></rect><path d="M13 7h6M13 25h6"></path></svg>
           </a>
           <a href="https://www.linkedin.com/in/oleksandr-sliesariev/" target="_blank" rel="noreferrer" aria-label="LinkedIn" data-i18n-aria="contact.labels.linkedin">
-            <img src="icons/Linkedin.png" alt="">
+            <img src="icons/LinkedIn-round.svg" alt="">
           </a>
           <a href="https://www.upwork.com/freelancers/~013b0be54296b1527c?mp_source=share" target="_blank" rel="noreferrer" aria-label="Upwork" data-i18n-aria="contact.labels.upwork">
             <img src="icons/Upwork.png" alt="">
@@ -69,7 +69,7 @@
             <img src="icons/Telegram.png" alt="">
           </a>
           <a href="https://wa.me/33753889200" target="_blank" rel="noreferrer" aria-label="WhatsApp" data-i18n-aria="contact.labels.whatsapp">
-            <img class="header-whatsapp-icon" src="icons/WhatsApp.svg" alt="">
+            <img src="icons/WhatsApp.svg?v=round" alt="">
           </a>
         </div>
       </div>
@@ -87,6 +87,8 @@
   <main id="top">
     <canvas class="webgl-keyframes" data-webgl-keyframes aria-hidden="true"></canvas>
 
+    <div class="hero-track">
+    <div class="hero-frame">
     <section class="hero" aria-labelledby="hero-title" data-hero>
       <div class="hero-sticky">
         <div class="hero-copy">
@@ -95,6 +97,10 @@
           <div class="hero-positioning">
             <p class="hero-specialty" data-i18n="hero.specialty">Motion Designer &amp; AI Video Production Specialist</p>
             <p class="hero-intro" data-i18n="hero.body">I combine visual direction, motion design and AI-assisted workflows to create films, campaigns and scalable production systems.</p>
+            <a class="scroll-cue" href="#work">
+              <span data-i18n="hero.scroll">Scroll to explore</span>
+              <span aria-hidden="true">↓</span>
+            </a>
           </div>
         </div>
 
@@ -124,28 +130,19 @@
           </ul>
         </div>
 
-        <div class="hero-showreel" data-hero-showreel>
-          <span class="hero-showreel-label">Showreel</span>
-          <div class="hero-showreel-media" aria-hidden="true">
-            <img class="hero-showreel-poster" src="media/showreel-poster.jpg" alt="" width="640" height="800" decoding="async">
-            <video
-              data-hero-showreel-video
-              data-src="media/showreel.mp4"
-              muted
-              loop
-              playsinline
-              preload="none"
-              disablepictureinpicture></video>
-          </div>
-          <button class="hero-showreel-trigger" type="button" data-showreel-trigger aria-label="Showreel" aria-haspopup="dialog" hidden></button>
-        </div>
-
-        <a class="scroll-cue" href="#work">
-          <span data-i18n="hero.scroll">Scroll to explore</span>
-          <span aria-hidden="true">↓</span>
-        </a>
       </div>
     </section>
+
+    <figure id="showreel" class="hero-showreel" data-hero-showreel>
+      <figcaption class="hero-showreel-label">Showreel</figcaption>
+      <div class="hero-showreel-visual">
+        <div class="hero-showreel-media" aria-hidden="true"></div>
+        <button class="hero-showreel-trigger" type="button" data-showreel-trigger aria-label="Showreel" aria-haspopup="dialog" hidden></button>
+      </div>
+    </figure>
+    </div>
+    <div class="hero-reveal-track" data-hero-reveal-track aria-hidden="true"></div>
+    </div>
 
     <section class="work" id="work" aria-labelledby="work-title" data-work-section>
       <div class="work-heading-glass">
@@ -436,9 +433,9 @@
 
       <ul class="contact-list">
         <li>
-          <a href="mailto:mail@alex-videoguy.com" data-contact-link>
+          <a href="mailto:mail@alex-action.com" data-contact-link>
             <svg class="contact-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="7" width="24" height="18" rx="3"></rect><path d="m5.5 9 10.5 8L26.5 9"></path><path d="m5.5 23 7.7-7M26.5 23l-7.7-7"></path></svg>
-            <span><small data-i18n="contact.labels.email">Email</small>mail@alex-videoguy.com</span>
+            <span><small data-i18n="contact.labels.email">Email</small>mail@alex-action.com</span>
           </a>
         </li>
         <li>
@@ -449,7 +446,7 @@
         </li>
         <li>
           <a href="https://www.linkedin.com/in/oleksandr-sliesariev/" target="_blank" rel="noreferrer" data-contact-link>
-            <img src="icons/Linkedin.png" alt="">
+            <img src="icons/LinkedIn-round.svg" alt="">
             <span><small data-i18n="contact.labels.linkedin">LinkedIn</small>Oleksandr Sliesariev</span>
           </a>
         </li>
@@ -467,28 +464,19 @@
         </li>
         <li>
           <a href="https://wa.me/33753889200" target="_blank" rel="noreferrer" data-contact-link>
-            <img class="whatsapp-icon" src="icons/WhatsApp.svg" alt="">
+            <img src="icons/WhatsApp.svg?v=round" alt="">
             <span><small data-i18n="contact.labels.whatsapp">WhatsApp</small>+33 7 53 88 92 00</span>
           </a>
         </li>
       </ul>
 
       <div class="contact-cv" role="group" aria-label="Curriculum vitae" data-i18n-aria="cv.group">
-        <div class="contact-cv-title">
-          <svg class="contact-icon contact-cv-icon" viewBox="0 0 32 32" aria-hidden="true">
-            <path d="M8 3.5h10.5L24 9v19.5H8z"></path>
-            <path d="M18.5 3.5V9H24M12 14h8M12 18h8M12 22h5"></path>
-          </svg>
-          <small>CV</small>
-        </div>
-        <div class="contact-cv-actions">
-          <a href="cv/Alex-Sliesariev-CV.pdf" target="_blank" rel="noopener" aria-label="View CV" data-i18n-aria="cv.viewAria">
-            <span data-i18n="cv.view">View CV</span><span aria-hidden="true">↗</span>
-          </a>
-          <a href="cv/Alex-Sliesariev-CV.pdf" download="Alex-Sliesariev-CV.pdf" aria-label="Download CV" data-i18n-aria="cv.downloadAria">
-            <span data-i18n="cv.download">Download CV</span><span aria-hidden="true">↓</span>
-          </a>
-        </div>
+        <a href="cv/Alex-Sliesariev-CV.pdf" data-cv-link target="_blank" rel="noopener" aria-label="View CV" data-i18n-aria="cv.viewAria">
+          <span data-i18n="cv.view">View CV</span><span aria-hidden="true">↗</span>
+        </a>
+        <a href="cv/Alex-Sliesariev-CV.pdf" data-cv-link download="Alex_Sliesariev_CV_En.pdf" aria-label="Download CV" data-i18n-aria="cv.downloadAria">
+          <span data-i18n="cv.download">Download CV</span><span aria-hidden="true">↓</span>
+        </a>
       </div>
     </section>
   </main>
@@ -542,8 +530,8 @@
   <noscript>
     <p class="noscript-message">JavaScript is required to load the project list and Vimeo player.</p>
   </noscript>
-  <script src="keyframes-3d.js?v=3d-39" defer></script>
-  <script src="app.js?v=3d-39-showreel" defer></script>
+  <script src="keyframes-3d.js?v=contacts-view-order" defer></script>
+  <script src="app.js?v=localized-cv" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js" data-three-runtime async></script>
 </body>
 </html>

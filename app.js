@@ -55,7 +55,6 @@ const copy = {
       motion: { title: "Motion Design", body: "Explainers, advertising and visual systems built around timing, clarity and craft." },
       ai: { title: "AI Video", body: "Films and campaigns shaped through image generation, iteration and production control." },
       playProject: "Play project",
-      scrubHint: "Move cursor to scrub",
       viewDetails: "Project details",
       emptySection: "Projects for this section are being prepared.",
       approach: "Approach",
@@ -163,7 +162,6 @@ const copy = {
       motion: { title: "Motion design", body: "Films explicatifs, publicités et systèmes visuels construits autour du rythme, de la clarté et du geste." },
       ai: { title: "Vidéo IA", body: "Films et campagnes façonnés par la génération d’images, l’itération et le contrôle de production." },
       playProject: "Lire le projet", viewDetails: "Détails du projet",
-      scrubHint: "Déplacez le curseur pour parcourir",
       emptySection: "Les projets de cette section sont en préparation.",
       reset: "Réinitialiser", empty: "Aucun projet ne correspond aux deux filtres.", showAll: "Afficher tous les projets",
       oneResult: "1 projet", manyResults: "{count} projets", openProject: "Ouvrir le projet"
@@ -264,7 +262,6 @@ const copy = {
       motion: { title: "Motion design", body: "Експлейнери, реклама й візуальні системи, побудовані навколо ритму, ясності та майстерності." },
       ai: { title: "AI-відео", body: "Фільми й кампанії, створені через генерацію зображень, ітерації та контроль виробництва." },
       playProject: "Відтворити проєкт", viewDetails: "Деталі проєкту",
-      scrubHint: "Рухайте курсор, щоб переглядати",
       emptySection: "Проєкти для цього розділу ще готуються.",
       reset: "Скинути фільтри", empty: "Немає проєктів, що відповідають обом фільтрам.", showAll: "Показати всі проєкти",
       oneResult: "1 проєкт", manyResults: "{count} проєкти", openProject: "Відкрити проєкт"
@@ -365,7 +362,6 @@ const copy = {
       motion: { title: "Motion design", body: "Эксплейнеры, реклама и визуальные системы, построенные вокруг ритма, ясности и мастерства." },
       ai: { title: "AI-видео", body: "Фильмы и кампании, созданные через генерацию изображений, итерации и контроль производства." },
       playProject: "Запустить проект", viewDetails: "Описание проекта",
-      scrubHint: "Двигайте курсор для просмотра",
       emptySection: "Проекты для этого раздела ещё готовятся.",
       reset: "Сбросить фильтры", empty: "Нет проектов, подходящих под оба фильтра.", showAll: "Показать все проекты",
       oneResult: "1 проект", manyResults: "{count} проекта", openProject: "Открыть проект"
@@ -460,11 +456,10 @@ const elements = {
   cvWidgetTrigger: document.querySelector("[data-cv-widget-trigger]"),
   cvWidgetActions: document.querySelector("[data-cv-widget-actions]"),
   hero: document.querySelector("[data-hero]"),
+  heroRevealTrack: document.querySelector("[data-hero-reveal-track]"),
   heroCopy: document.querySelector(".hero-copy"),
   heroRoles: document.querySelector("[data-hero-roles]"),
   heroShowreel: document.querySelector("[data-hero-showreel]"),
-  heroShowreelVideo: document.querySelector("[data-hero-showreel-video]"),
-  scrollCue: document.querySelector(".scroll-cue"),
   sectionKeyframes: {
     hero: document.querySelector('[data-section-kf="hero"]'),
     motion: document.querySelector('[data-section-kf="motion"]'),
@@ -674,109 +669,6 @@ function withTimeout(promise, duration, message) {
   });
 }
 
-function initHeroShowreel() {
-  const shell = elements.heroShowreel;
-  const video = elements.heroShowreelVideo;
-  const source = video?.dataset.src?.trim() || "";
-  if (!shell || !video || !source) return null;
-
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-  let observer = null;
-  let sourceAssigned = false;
-  let inViewport = false;
-  let destroyed = false;
-
-  const canPlay = () => !reducedMotion.matches
-    && !connection?.saveData
-    && !["slow-2g", "2g"].includes(connection?.effectiveType);
-
-  const ensureVideo = () => {
-    if (sourceAssigned || destroyed || !canPlay()) return;
-    sourceAssigned = true;
-    shell.classList.add("is-loading");
-    video.src = source;
-    video.load();
-  };
-
-  const play = () => {
-    if (destroyed || document.hidden || !inViewport || !canPlay()) return;
-    ensureVideo();
-    video.play().catch(() => {
-      shell.classList.remove("is-loading", "is-ready");
-      shell.classList.add("is-static");
-    });
-  };
-
-  const pause = () => {
-    video.pause();
-  };
-
-  const syncPlayback = () => {
-    shell.classList.toggle("is-static", !canPlay());
-    if (document.hidden || !inViewport || !canPlay()) {
-      pause();
-      return;
-    }
-    play();
-  };
-
-  const handlePlaying = () => {
-    if (destroyed) return;
-    shell.classList.remove("is-loading", "is-static");
-    shell.classList.add("is-ready");
-  };
-
-  const handleWaiting = () => {
-    if (!destroyed && sourceAssigned) shell.classList.add("is-loading");
-  };
-
-  const handleError = () => {
-    shell.classList.remove("is-loading", "is-ready");
-    shell.classList.add("is-static");
-  };
-
-  video.muted = true;
-  video.defaultMuted = true;
-  video.addEventListener("playing", handlePlaying);
-  video.addEventListener("waiting", handleWaiting);
-  video.addEventListener("stalled", handleWaiting);
-  video.addEventListener("error", handleError);
-  document.addEventListener("visibilitychange", syncPlayback);
-  reducedMotion.addEventListener?.("change", syncPlayback);
-
-  if ("IntersectionObserver" in window) {
-    observer = new IntersectionObserver((entries) => {
-      const entry = entries[0];
-      inViewport = Boolean(entry?.isIntersecting && entry.intersectionRatio >= .06);
-      syncPlayback();
-    }, { rootMargin: "160px 0px", threshold: [0, .06, .24] });
-    observer.observe(shell);
-  } else {
-    inViewport = true;
-    syncPlayback();
-  }
-
-  return {
-    refresh: syncPlayback,
-    destroy() {
-      destroyed = true;
-      observer?.disconnect();
-      document.removeEventListener("visibilitychange", syncPlayback);
-      reducedMotion.removeEventListener?.("change", syncPlayback);
-      video.removeEventListener("playing", handlePlaying);
-      video.removeEventListener("waiting", handleWaiting);
-      video.removeEventListener("stalled", handleWaiting);
-      video.removeEventListener("error", handleError);
-      pause();
-      video.removeAttribute("src");
-      video.load();
-      shell.classList.remove("is-loading", "is-ready");
-      sourceAssigned = false;
-    }
-  };
-}
-
 function initVimeoShowreel(reel) {
   const shell = elements.heroShowreel;
   const media = shell?.querySelector(".hero-showreel-media");
@@ -786,6 +678,9 @@ function initVimeoShowreel(reel) {
   const closeButton = dialog?.querySelector("[data-showreel-close]");
   if (!media || !trigger || !dialogMedia || !closeButton) return null;
 
+  const [width, height] = String(reel.aspectRatio || "").split(":").map(Number);
+  if (width > 0 && height > 0) shell.style.setProperty("--showreel-ratio", `${width} / ${height}`);
+
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let inViewport = !("IntersectionObserver" in window);
   let iframe;
@@ -794,7 +689,7 @@ function initVimeoShowreel(reel) {
   const observer = inViewport ? null : new IntersectionObserver(([entry]) => {
     inViewport = entry.isIntersecting;
     refresh();
-  });
+  }, { rootMargin: "160px 0px" });
 
   function refresh() {
     if (destroyed) return;
@@ -813,6 +708,7 @@ function initVimeoShowreel(reel) {
     const url = new URL(getVimeoScrubUrl(reel.vimeoUrl));
     url.searchParams.set("autoplay", "0");
     url.searchParams.set("loop", "1");
+    url.searchParams.set("transparent", "1");
     iframe.title = "Showreel";
     iframe.tabIndex = -1;
     iframe.allow = "autoplay";
@@ -1116,6 +1012,13 @@ function setLanguage(language, { updateUrl = true } = {}) {
     node.setAttribute("aria-label", getCopy(node.dataset.i18nAria));
   });
 
+  const frenchCV = language === "fr";
+  const cvPath = frenchCV ? "cv/Alex-Sliesariev-CV-Fr.pdf" : "cv/Alex-Sliesariev-CV.pdf";
+  document.querySelectorAll("[data-cv-link]").forEach((link) => {
+    link.setAttribute("href", cvPath);
+    if (link.hasAttribute("download")) link.download = `Alex_Sliesariev_CV_${frenchCV ? "Fr" : "En"}.pdf`;
+  });
+
   refreshHeaderMenuLabels();
   if (elements.cvWidgetTrigger) {
     const cvOpen = elements.cvWidgetTrigger.getAttribute("aria-expanded") === "true";
@@ -1282,10 +1185,14 @@ function selectShowcaseVideo(technique, index, button, icon) {
 }
 
 function getTechniqueVideos(technique) {
-  const videos = state.videos
+  return state.videos
     .filter((video) => video.published !== false)
-    .filter((video) => getVideoTechniques(video).includes(technique));
-  return [...videos.filter((video) => video.featured), ...videos.filter((video) => !video.featured)];
+    .filter((video) => getVideoTechniques(video).includes(technique))
+    .sort((a, b) => {
+      const first = a.order ?? Infinity;
+      const second = b.order ?? Infinity;
+      return first === second ? 0 : first - second;
+    });
 }
 
 function createShowcaseFeature(video, technique) {
@@ -1322,15 +1229,11 @@ function createShowcaseFeature(video, technique) {
   play.append(playIcon);
   action.append(play);
 
-  const scrubHint = document.createElement("span");
-  scrubHint.className = "scrub-hint";
-  scrubHint.setAttribute("aria-hidden", "true");
-  scrubHint.textContent = getCopy("work.scrubHint");
   const scrubProgress = document.createElement("span");
   scrubProgress.className = "scrub-progress";
   scrubProgress.setAttribute("aria-hidden", "true");
   scrubProgress.append(document.createElement("i"));
-  preview.append(media, action, scrubHint, scrubProgress);
+  preview.append(media, action, scrubProgress);
 
   const scrubController = createScrubController(preview, media, video);
   scrubControllers.set(preview, scrubController);
@@ -1605,12 +1508,12 @@ function entranceProgress(top, height) {
 
 function updateHeroMotion(scrollY, reducedMotion) {
   if (!elements.hero || !elements.sectionKeyframes.hero) return;
-  const range = Math.max(1, (state.layout?.heroHeight || elements.hero.offsetHeight) - window.innerHeight);
+  // Match the native sticky travel so the page moves only after the reveal.
+  const range = Math.max(1, state.layout?.heroRevealDistance ?? elements.heroRevealTrack?.offsetHeight ?? 0);
   const rawProgress = reducedMotion ? 1 : clamp(scrollY / range);
-  const progress = reducedMotion ? 1 : easeInOutCubic(rawProgress);
-  const turn = reducedMotion ? 0 : animationPhase(rawProgress, .02, .5);
-  const split = animationPhase(rawProgress, .48, .84);
-  const links = reducedMotion ? 1 : animationPhase(rawProgress, .69, .84);
+  const turn = reducedMotion ? 0 : animationPhase(rawProgress, .02, .53);
+  const split = animationPhase(rawProgress, .46, .96);
+  const links = reducedMotion ? 1 : animationPhase(rawProgress, .65, .96);
   const keyframeWidth = state.layout?.heroKeyframeWidth
     || elements.sectionKeyframes.hero.offsetWidth
     || window.innerWidth;
@@ -1640,13 +1543,9 @@ function updateHeroMotion(scrollY, reducedMotion) {
     });
   }
   setStyleVariables(elements.hero, {
-    "--hero-copy-y": `${-18 * progress}px`,
-    "--hero-copy-scale": String(1 - progress * .025),
-    "--hero-copy-opacity": String(1 - progress * .16),
     "--hero-links-opacity": String(links),
     "--hero-links-y": `${(1 - links) * 14}px`,
-    "--scroll-cue-opacity": String(clamp(1 - progress * 1.8)),
-    "--scroll-cue-y": `${progress * 12}px`
+    "--scroll-cue-opacity": String(reducedMotion ? 1 : 1 - animationPhase(rawProgress, .18, .78))
   });
   elements.heroRoles?.classList.toggle("is-links-visible", links > .04 || reducedMotion);
 }
@@ -1778,7 +1677,7 @@ function measureLayout() {
   placePipelineDetails(state.activePipelineNode);
 
   state.layout = {
-    heroHeight: elements.hero?.offsetHeight || 0,
+    heroRevealDistance: elements.heroRevealTrack?.offsetHeight || 0,
     heroKeyframeWidth: elements.sectionKeyframes.hero?.offsetWidth || 0,
     heroRolesWidth: elements.heroRoles?.offsetWidth || 0,
     pipeline: documentOffsetTop(elements.pipelineStory || elements.pipelineSection),
@@ -2437,7 +2336,6 @@ function init() {
   if (!mountKeyframes3D()) threeRuntime?.addEventListener("load", mountWhenReady, { once: true });
   bindEvents();
   setLanguage(state.language, { updateUrl: false });
-  heroShowreelController = initHeroShowreel();
   measureLayout();
   updateScrollAnimations();
   loadVideos();

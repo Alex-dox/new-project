@@ -1,50 +1,7 @@
 [
   {
-    "vimeoUrl": "https://vimeo.com/1126781538",
-    "thumbnail": "/thumbnails/video1.jpg",
-    "title": {
-      "en": "Saudi Arabia — Get the Job!",
-      "fr": "Saudi Arabia — Get the Job!",
-      "uk": "Saudi Arabia — Get the Job!",
-      "ru": "Saudi Arabia — Get the Job!"
-    },
-    "shortDescription": {
-      "en": "Campaign spot highlighting opportunities in Saudi Arabia with energetic pacing and bold typography.",
-      "fr": "Spot de campagne présentant des opportunités en Arabie saoudite avec un rythme énergique et une typographie affirmée.",
-      "uk": "Кампанійний ролик про можливості в Саудівській Аравії з енергійним темпом і виразною типографікою.",
-      "ru": "Кампанийный ролик о возможностях в Саудовской Аравии с энергичным темпом и выразительной типографикой."
-    },
-    "fullDescription": {
-      "en": "A concise, story-driven promo shaped around clear messaging, fast visual progression and a strong typographic rhythm.",
-      "fr": "Une vidéo promotionnelle concise et narrative, construite autour d’un message clair, d’une progression visuelle rapide et d’un rythme typographique marqué.",
-      "uk": "Лаконічне сюжетне промо, побудоване навколо зрозумілого повідомлення, швидкого візуального розвитку та сильного типографічного ритму.",
-      "ru": "Лаконичное сюжетное промо, построенное вокруг ясного сообщения, быстрого визуального развития и сильного типографического ритма."
-    },
-    "techniques": [
-      "ai"
-    ],
-    "format": "advertising",
-    "role": {
-      "en": "AI video production and motion design.",
-      "fr": "Production vidéo IA et motion design.",
-      "uk": "AI-відеопродакшн і motion design.",
-      "ru": "AI-видеопродакшн и motion design."
-    },
-    "pipeline": true,
-    "pipelineNote": {
-      "en": "An AI-assisted workflow connecting generation, selection, motion and delivery.",
-      "fr": "Un workflow assisté par l’IA reliant génération, sélection, animation et livraison.",
-      "uk": "AI-воркфлоу, що поєднує генерацію, відбір, анімацію та фінальну передачу.",
-      "ru": "AI-воркфлоу, объединяющий генерацию, отбор, анимацию и финальную передачу."
-    },
-    "aspectRatio": "16:9",
-    "year": "2026",
-    "featured": true,
-    "published": true,
-    "contentType": "project"
-  },
-  {
     "vimeoUrl": "https://vimeo.com/1126781301",
+    "order": 2,
     "thumbnail": "/thumbnails/video2.jpg",
     "title": {
       "en": "Pulse — Scalable Web Production Case Study",
@@ -84,6 +41,7 @@
   },
   {
     "vimeoUrl": "https://vimeo.com/1126781752",
+    "order": 3,
     "thumbnail": "/thumbnails/video3.jpg",
     "title": {
       "en": "Pulsar",
@@ -104,8 +62,7 @@
       "ru": "Технологичная визуальная система, объединяющая интерфейсную анимацию, насыщенный цвет и контролируемые переходы в компактном брендовом ролике."
     },
     "techniques": [
-      "motion",
-      "ai"
+      "motion"
     ],
     "format": "guide",
     "role": {
@@ -129,6 +86,7 @@
   },
   {
     "vimeoUrl": "https://vimeo.com/1126781589",
+    "order": 4,
     "thumbnail": "/thumbnails/video4.jpg",
     "title": {
       "en": "Possible Reality — Exhibition Promo",
@@ -166,7 +124,53 @@
     "contentType": "project"
   },
   {
+    "vimeoUrl": "https://vimeo.com/1126781538",
+    "order": 5,
+    "thumbnail": "/thumbnails/video1.jpg",
+    "title": {
+      "en": "Saudi Arabia — Get the Job!",
+      "fr": "Saudi Arabia — Get the Job!",
+      "uk": "Saudi Arabia — Get the Job!",
+      "ru": "Saudi Arabia — Get the Job!"
+    },
+    "shortDescription": {
+      "en": "Campaign spot highlighting opportunities in Saudi Arabia with energetic pacing and bold typography.",
+      "fr": "Spot de campagne présentant des opportunités en Arabie saoudite avec un rythme énergique et une typographie affirmée.",
+      "uk": "Кампанійний ролик про можливості в Саудівській Аравії з енергійним темпом і виразною типографікою.",
+      "ru": "Кампанийный ролик о возможностях в Саудовской Аравии с энергичным темпом и выразительной типографикой."
+    },
+    "fullDescription": {
+      "en": "A concise, story-driven promo shaped around clear messaging, fast visual progression and a strong typographic rhythm.",
+      "fr": "Une vidéo promotionnelle concise et narrative, construite autour d’un message clair, d’une progression visuelle rapide et d’un rythme typographique marqué.",
+      "uk": "Лаконічне сюжетне промо, побудоване навколо зрозумілого повідомлення, швидкого візуального розвитку та сильного типографічного ритму.",
+      "ru": "Лаконичное сюжетное промо, построенное вокруг ясного сообщения, быстрого визуального развития и сильного типографического ритма."
+    },
+    "techniques": [
+      "motion"
+    ],
+    "format": "advertising",
+    "role": {
+      "en": "AI video production and motion design.",
+      "fr": "Production vidéo IA et motion design.",
+      "uk": "AI-відеопродакшн і motion design.",
+      "ru": "AI-видеопродакшн и motion design."
+    },
+    "pipeline": true,
+    "pipelineNote": {
+      "en": "An AI-assisted workflow connecting generation, selection, motion and delivery.",
+      "fr": "Un workflow assisté par l’IA reliant génération, sélection, animation et livraison.",
+      "uk": "AI-воркфлоу, що поєднує генерацію, відбір, анімацію та фінальну передачу.",
+      "ru": "AI-воркфлоу, объединяющий генерацию, отбор, анимацию и финальную передачу."
+    },
+    "aspectRatio": "16:9",
+    "year": "2026",
+    "featured": true,
+    "published": true,
+    "contentType": "project"
+  },
+  {
     "vimeoUrl": "https://vimeo.com/1126782138",
+    "order": 7,
     "thumbnail": "/thumbnails/video5.jpg",
     "title": {
       "en": "WVB Promo",
@@ -205,6 +209,7 @@
   },
   {
     "vimeoUrl": "https://vimeo.com/1126782054",
+    "order": 8,
     "thumbnail": "/thumbnails/video6.jpg",
     "title": {
       "en": "WVB",
@@ -243,6 +248,7 @@
   },
   {
     "vimeoUrl": "https://vimeo.com/1126782179",
+    "order": 9,
     "thumbnail": "/thumbnails/video7.jpg",
     "title": {
       "en": "Small Ad",
@@ -281,6 +287,7 @@
   },
   {
     "vimeoUrl": "https://vimeo.com/1126782216",
+    "order": 10,
     "thumbnail": "/thumbnails/video8.jpg",
     "title": {
       "en": "Promo",
@@ -319,6 +326,7 @@
   },
   {
     "vimeoUrl": "https://vimeo.com/1126782307",
+    "order": 11,
     "thumbnail": "/thumbnails/video9.jpg",
     "title": {
       "en": "Corporate Template",
@@ -362,6 +370,7 @@
   },
   {
     "vimeoUrl": "https://vimeo.com/1126782264",
+    "order": 12,
     "thumbnail": "/thumbnails/video10.jpg",
     "title": {
       "en": "Art Promo",
@@ -400,6 +409,7 @@
   },
   {
     "vimeoUrl": "https://vimeo.com/1251457355",
+    "order": 3,
     "title": {
       "en": "Words",
       "fr": "Words",
@@ -431,6 +441,7 @@
   },
   {
     "vimeoUrl": "https://vimeo.com/1251457269",
+    "order": 4,
     "title": {
       "en": "Sneakers Showcase",
       "fr": "Sneakers Showcase",
@@ -462,6 +473,7 @@
   },
   {
     "vimeoUrl": "https://vimeo.com/1251457191",
+    "order": 5,
     "title": {
       "en": "Samu",
       "fr": "Samu",
@@ -493,6 +505,7 @@
   },
   {
     "vimeoUrl": "https://vimeo.com/1251457120",
+    "order": 1,
     "title": {
       "en": "Cold Relic",
       "fr": "Cold Relic",
@@ -524,6 +537,7 @@
   },
   {
     "vimeoUrl": "https://vimeo.com/1251457078",
+    "order": 2,
     "title": {
       "en": "Eva",
       "fr": "Eva",

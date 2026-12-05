@@ -2,6 +2,7 @@ import { readFile, rename, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 
 const tableUrl = "https://api.airtable.com/v0/appwkIprRtZWkDldP/tbleu9cMzwlJOVQuO";
+const projectsViewId = "viwoBXzZ6RN55dFMV";
 const catalogPath = fileURLToPath(new URL("../data/videos.json", import.meta.url));
 const languages = ["en", "fr", "uk", "ru"];
 const techniques = { Motion: ["motion"], AI: ["ai"], Hybrid: ["motion", "ai"] };
@@ -31,11 +32,9 @@ export function makeCatalog(records, existing) {
     existing.filter((video) => video.thumbnail && video.vimeoUrl)
       .map((video) => [vimeoUrl(video.vimeoUrl), video.thumbnail])
   );
-  const ordered = records.filter(({ fields }) => fields.Published === true)
-    .sort((a, b) => (a.fields.Order ?? Infinity) - (b.fields.Order ?? Infinity)
-      || a.id.localeCompare(b.id));
+  const published = records.filter(({ fields }) => fields.Published === true);
   const seen = new Set();
-  return ordered.map(({ id, fields }) => {
+  return published.map(({ id, fields }) => {
     try {
       const url = vimeoUrl(fields["Vimeo URL"]);
       if (seen.has(url.split("/")[3])) throw new Error("Duplicate Vimeo video.");
@@ -50,6 +49,7 @@ export function makeCatalog(records, existing) {
       return {
         vimeoUrl: url,
         thumbnail: thumbnails.get(url),
+        order: Number.isFinite(fields.Order) ? fields.Order : undefined,
         title,
         shortDescription: localized(fields, "Short Description"),
         fullDescription: localized(fields, "Full Description"),
@@ -75,6 +75,7 @@ async function fetchRecords(token) {
   let offset;
   do {
     const url = new URL(tableUrl);
+    url.searchParams.set("view", projectsViewId);
     url.searchParams.set("filterByFormula", "{Published}=TRUE()");
     if (offset) url.searchParams.set("offset", offset);
     const response = await fetch(url, {
