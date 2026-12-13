@@ -1,6 +1,8 @@
 # Editing portfolio videos
 
-Edit projects in the [Projects table](https://airtable.com/appwkIprRtZWkDldP/tbleu9cMzwlJOVQuO/viwoBXzZ6RN55dFMV). Use the language-specific fields for titles, short descriptions and full descriptions. The site falls back to English when a translation is blank.
+Edit projects in the [Projects table](https://airtable.com/appwkIprRtZWkDldP/tbleu9cMzwlJOVQuO/viwoBXzZ6RN55dFMV). Use the EN and FR fields for project copy. The site falls back to English when a French translation is blank. No other translations are included in the exported catalog.
+
+The copy review in `scripts/reviewed-project-copy.json` applies only while a field matches the version that was reviewed. Editing or clearing that field in Airtable takes precedence on the next sync.
 
 - Use a Vimeo watch or embed URL. For an unlisted video, keep its privacy hash. A Vimeo Review link belongs to the review workflow and is not an embed URL.
 - For a project, set **Technique** to **Motion**, **AI** or **Hybrid**. Hybrid projects appear in both galleries. Each gallery sorts by **Order** (lowest first), independently of the visible table sort. Blank values appear last; tied values keep their Airtable view order. **Featured** does not change this ordering.

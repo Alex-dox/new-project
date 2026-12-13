@@ -1526,6 +1526,7 @@ h3 {
 }
 
 .showcase-gallery {
+  position: relative;
   display: flex;
   gap: 12px;
   margin-top: 28px;
@@ -1561,7 +1562,8 @@ h3 {
   transform: translateY(-2px);
 }
 
-.gallery-item:disabled {
+.gallery-item:disabled,
+.gallery-item.is-active {
   cursor: default;
 }
 
@@ -1603,6 +1605,128 @@ h3 {
   height: 32px;
   overflow: visible;
   fill: var(--gold);
+}
+
+.gallery-navigation {
+  display: none;
+}
+
+@media (max-width: 820px), (pointer: coarse) {
+  .showcase-feature {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .showcase-copy {
+    display: none;
+  }
+
+  .showcase-stage .showcase-preview-shell:is(.is-portrait, .is-square) {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+  }
+
+  .showcase-preview-shell:is(.is-portrait, .is-square) .scrub-media img {
+    object-fit: contain;
+  }
+
+  .gallery-navigation:not([hidden]) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 48px;
+    margin-top: 6px;
+  }
+
+  .gallery-navigation-label,
+  .gallery-position {
+    color: var(--muted);
+    font: .64rem/1.35 "Space Mono", monospace;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+
+  .gallery-navigation-controls {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .gallery-arrow {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .gallery-arrow svg {
+    width: 30px;
+    height: 30px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linejoin: round;
+  }
+
+  .gallery-arrow-diamond {
+    fill: var(--surface);
+    stroke-width: 1;
+  }
+
+  .gallery-arrow-chevron {
+    stroke-linecap: round;
+    stroke-width: 1.8;
+  }
+
+  .gallery-arrow:is(:hover, :focus-visible):not([aria-disabled="true"]) .gallery-arrow-diamond {
+    fill: var(--gold-soft);
+  }
+
+  .gallery-arrow[aria-disabled="true"] {
+    opacity: .36;
+    cursor: default;
+  }
+
+  .showcase-browser .showcase-gallery {
+    margin-top: 0;
+    padding: 3px 0 10px;
+    border-top: 0;
+    scroll-snap-type: x mandatory;
+  }
+
+  .showcase-browser .gallery-item {
+    flex-basis: min(81%, 292px);
+    grid-template-columns: 58px minmax(0, 1fr) 22px;
+    gap: 9px;
+    min-height: 68px;
+    scroll-snap-align: start;
+  }
+
+  .showcase-browser .gallery-item small {
+    display: none;
+  }
+
+  .showcase-browser .gallery-item > span:not(.gallery-thumb) {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    white-space: normal;
+  }
+
+  .showcase-browser .gallery-thumb {
+    width: 58px;
+    height: 43px;
+  }
+
+  .showcase-browser .gallery-keyframe {
+    width: 22px;
+    height: 22px;
+  }
 }
 
 .showcase-empty {
@@ -1973,6 +2097,10 @@ h3 {
   .project-meta > div {
     grid-template-columns: 72px minmax(0, 1fr);
   }
+}
+
+.project-meta > div[hidden] {
+  display: none;
 }
 
 /* Responsive overrides for the pipeline story */
@@ -4274,8 +4402,8 @@ body {
 }
 
 .language-switcher {
-  grid-column: 3;
-  justify-self: end;
+  grid-column: 1;
+  justify-self: start;
 }
 
 .header-menu {
@@ -4508,14 +4636,14 @@ body {
   }
 
   .language-switcher {
-    grid-column: 3;
+    grid-column: 1;
   }
 }
 
 @media (max-width: 820px) {
   .site-header {
     grid-template-areas:
-      "language"
+      "header-tools"
       "navigation";
     grid-template-columns: 1fr;
     grid-template-rows: 48px 48px;
@@ -4524,9 +4652,8 @@ body {
   }
 
   .language-switcher {
-    grid-area: language;
-    grid-column: 1;
-    justify-self: end;
+    grid-area: header-tools;
+    justify-self: start;
   }
 
   .main-nav {
@@ -5285,19 +5412,17 @@ body {
   }
 }
 
-/* Header CV widget ------------------------------------------------------- */
+/* Floating CV widget ----------------------------------------------------- */
 
 .cv-widget {
-  position: relative;
-  z-index: 6;
-  grid-column: 1;
-  justify-self: start;
-  align-self: center;
+  position: fixed;
+  z-index: 99;
+  top: calc(var(--header-height) + 8px);
+  right: var(--page-padding);
   width: 60px;
   height: 64px;
   overflow: visible;
   isolation: isolate;
-  transform: translateY(5px);
 }
 
 .cv-widget-trigger {
@@ -5359,8 +5484,8 @@ body {
 }
 
 .cv-widget.is-open .cv-widget-kf {
-  --kf-top-x: -10px;
-  --kf-bottom-x: 238px;
+  --kf-top-x: 10px;
+  --kf-top-rz: 90deg;
 }
 
 .cv-widget.is-open .cv-widget-kf .kf-piece-top,
@@ -5400,14 +5525,14 @@ body {
 .cv-widget-actions {
   position: absolute;
   top: 50%;
-  left: 54px;
+  right: calc(100% - 2px);
   z-index: 4;
   display: grid;
   gap: 5px;
   width: 160px;
   opacity: 0;
-  transform: translate3d(-12px, -50%, 0) scale(.96);
-  transform-origin: left center;
+  transform: translate3d(12px, -50%, 0) scale(.96);
+  transform-origin: right center;
   visibility: hidden;
   pointer-events: none;
   transition:
@@ -5444,7 +5569,7 @@ body {
 .cv-widget-actions a:is(:hover, :focus-visible) {
   border-color: color-mix(in srgb, #ee967f 62%, var(--ink));
   background: #fff;
-  transform: translateX(3px);
+  transform: translateX(-3px);
 }
 
 .cv-widget.is-open .cv-widget-actions {
@@ -5457,7 +5582,6 @@ body {
 
 @media (max-width: 820px) {
   .cv-widget {
-    grid-area: cv;
     width: 48px;
     height: 48px;
   }
@@ -5479,18 +5603,10 @@ body {
     font-size: .5rem;
   }
 
-  .cv-widget.is-open .cv-widget-kf {
-    --kf-top-x: -4px;
-    --kf-bottom-x: 220px;
-    --kf-top-z: 22px;
-    --kf-bottom-z: 22px;
-  }
-
   .cv-widget-actions {
     top: 0;
-    left: 45px;
-    width: 142px;
-    transform: translate3d(-12px, 0, 0) scale(.96);
+    width: min(142px, calc(100vw - 2 * var(--page-padding) - 52px));
+    transform: translate3d(12px, 0, 0) scale(.96);
   }
 
   .cv-widget.is-open .cv-widget-actions {
@@ -5507,7 +5623,7 @@ body {
 @media (pointer: coarse) and (min-width: 821px) {
   .cv-widget-actions {
     top: 0;
-    transform: translate3d(-12px, 0, 0) scale(.96);
+    transform: translate3d(12px, 0, 0) scale(.96);
   }
 
   .cv-widget.is-open .cv-widget-actions {
@@ -5569,8 +5685,28 @@ body {
 }
 
 @media (max-width: 820px), (pointer: coarse) {
+  .hero {
+    min-height: 0;
+  }
+
+  .hero-sticky {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 12px;
+    padding-block: calc(var(--header-height) + 18px) 16px;
+  }
+
+  .hero-copy {
+    /* Keep the intro clear of the floating CV button as it scrolls past. */
+    padding-inline-end: clamp(58px, 8vw, 70px);
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(2.85rem, 15vw, 7rem);
+  }
+
   .hero-positioning {
-    width: min(92vw, 560px);
+    width: min(100%, 560px);
     margin-top: 18px;
   }
 
@@ -5586,33 +5722,23 @@ body {
     line-height: 1.52;
   }
 
+  .hero-copy .scroll-cue {
+    margin-top: 10px;
+  }
+
   .hero-kf {
-    right: auto;
-    bottom: 4svh;
-    left: 50%;
-    width: min(66vw, 360px);
+    position: relative;
+    inset: auto;
+    grid-column: 1;
+    grid-row: 2;
+    width: min(100%, 310px);
+    height: clamp(154px, 34vw, 194px);
     margin: 0;
-    transform: translateX(-50%);
-  }
-}
-
-@media (max-width: 560px) {
-  .hero-positioning {
-    width: 100%;
-  }
-
-  .hero-kf {
-    bottom: 4svh;
-    width: min(70vw, 310px);
+    transform: none;
   }
 }
 
 @media (max-height: 560px) and (max-width: 900px) {
-  .hero-kf {
-    bottom: 2svh;
-    width: min(54svh, 230px);
-  }
-
   .hero-kf .hero-roles {
     width: min(31vw, 160px);
   }

@@ -104,7 +104,7 @@
         canvasStyle: {
           left: "-20px",
           top: "-20px",
-          width: "min(320px, calc(100vw - 4px))",
+          width: "calc(100% + 40px)",
           height: "104px",
           zIndex: "0"
         }
@@ -251,7 +251,6 @@
       cv.transition = null;
       cv.lastTime = performance.now();
       cv.lastFrameAt = 0;
-      cv.bottomSplitPixels = 230;
     }
 
     hero = createSideFrame(heroElement, stageMap.hero, [0xb06f5e, 0x7f554c], {
@@ -401,14 +400,9 @@
     function sizeCvCanvas(stage) {
       if (!stage || stage !== stageMap.cv || !cvElement) return;
       const parentRect = stage.parent.getBoundingClientRect();
-      const viewportWidth = document.documentElement.clientWidth || window.innerWidth || 320;
-      const leftOverscan = 20;
-      const rightInset = 4;
-      const minimumWidth = Math.max(96, Math.round(parentRect.width + leftOverscan * 2));
-      const availableWidth = viewportWidth - parentRect.left + leftOverscan - rightInset;
-      const width = Math.round(clamp(availableWidth, minimumWidth, 320));
+      const width = Math.round(parentRect.width + 40);
       const height = Math.round(clamp(parentRect.height + 40, 96, 120));
-      stage.canvas.style.left = `${-leftOverscan}px`;
+      stage.canvas.style.left = "-20px";
       stage.canvas.style.top = "-20px";
       stage.canvas.style.width = `${width}px`;
       stage.canvas.style.height = `${height}px`;
@@ -502,11 +496,11 @@
       if (!cv) return;
       const open = cv.open;
       const scale = cv.scale || 1;
-      const turn = Math.PI / 2 * open;
+      const turn = -Math.PI / 2 * open;
       const depthArc = Math.sin(Math.PI * open) * .32;
       cv.motion.rotation.set(0, 0, 0);
       cv.motion.scale.setScalar(1);
-      cv.pyramidPivot.position.set(-5 * open / scale, 0, depthArc);
+      cv.pyramidPivot.position.set(5 * open / scale, 0, depthArc);
       cv.pyramidPivot.rotation.set(0, cv.spin * (1 - open), turn);
       if (cv.cutMaterial) {
         cv.cutMaterial.transparent = open > .001;

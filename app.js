@@ -1,5 +1,6 @@
-const LANGUAGES = ["en", "fr", "uk", "ru"];
+const LANGUAGES = ["en", "fr"];
 const DEFAULT_LANGUAGE = "en";
+const COMPACT_GALLERY = "(max-width: 820px), (pointer: coarse)";
 const DIAMOND_POINTS = [
   [50, 6], [50, 6], [94, 50], [50, 94], [50, 94], [6, 50]
 ];
@@ -13,7 +14,7 @@ const copy = {
   en: {
     meta: {
       title: "Oleksandr Sliesariev — Motion, AI Video & Production Pipelines",
-      description: "Portfolio of Oleksandr Sliesariev: motion design, AI video and practical production pipelines."
+      description: "Oleksandr Sliesariev’s portfolio: motion design, AI-assisted video and custom production workflows."
     },
     accessibility: {
       skipToWork: "Skip to work",
@@ -28,6 +29,7 @@ const copy = {
       pipelineDiagram: "Example creative production pipeline",
       pipelineApplications: "Pipeline applications",
       closeProject: "Close project",
+      closeShowreel: "Close showreel",
       upworkPending: "Upwork profile"
     },
     nav: { work: "Work", pipeline: "Pipeline", about: "About", contact: "Contact" },
@@ -51,9 +53,13 @@ const copy = {
       roles: { motion: "Motion design", ai: "AI video", pipeline: "Production pipelines" }
     },
     work: {
-      eyebrow: "Works",
-      motion: { title: "Motion Design", body: "Explainers, advertising and visual systems built around timing, clarity and craft." },
-      ai: { title: "AI Video", body: "Films and campaigns shaped through image generation, iteration and production control." },
+      eyebrow: "Selected work",
+      motion: { title: "Motion Design", body: "Explainers, ads and visual identities brought to life through motion." },
+      ai: { title: "AI Video", body: "Films and campaigns made with AI-assisted image and video tools." },
+      chooseVideo: "Choose a video",
+      previousVideo: "Previous video",
+      nextVideo: "Next video",
+      videoPosition: "Video {current} of {total}",
       playProject: "Play project",
       viewDetails: "Project details",
       emptySection: "Projects for this section are being prepared.",
@@ -64,7 +70,7 @@ const copy = {
       showAll: "Show all projects",
       oneResult: "1 project",
       manyResults: "{count} projects",
-      openProject: "Open project"
+      selectProject: "Select video"
     },
     filters: {
       all: "All", ai: "AI Video", motion: "Motion Design",
@@ -73,16 +79,16 @@ const copy = {
     pipeline: {
       eyebrow: "Pipeline principle",
       title: "AI-Powered Production Pipelines",
-      subtitle: "I organize complex creative processes and improve them using practical combinations of AI, templates, scripts and everyday tools.",
+      subtitle: "I build production workflows with AI, templates and scripts to simplify complex projects and make them easier to repeat.",
       intro: "There is no universal pipeline. Each system is designed around the project; the five-stage principle stays the same.",
       steps: { analyze: "Analyze", organize: "Organize", connect: "Connect", optimize: "Optimize", deliver: "Deliver" },
       actions: { brief: "Understand", workflow: "Plan", production: "Build", automation: "Automate", delivery: "Deliver" },
       details: {
-        analyze: "Task, goals and constraints",
-        organize: "Clear stages and process structure",
+        analyze: "Brief, goals and constraints",
+        organize: "Define the production stages",
         connect: "Tools, templates and AI",
         optimize: "Reduce repetitive manual work",
-        deliver: "A practical working workflow",
+        deliver: "Hand over a workflow the team can use",
         brief: "Clarify the goal, audience, formats and content volume.",
         workflow: "Define the stages, tools, roles and quality checks.",
         production: "Create templates, prompts, references and a consistent visual system.",
@@ -97,53 +103,55 @@ const copy = {
         deliver: "Documentation · Collaboration · Asset management · Handover"
       },
       toolListLabel: "Typical tools",
-      scrollHint: "Scroll to build the system",
-      usesIntro: "The same principle adapts to different production needs without forcing every project into one rigid setup.",
+      scrollHint: "Scroll to see the five stages",
+      usesIntro: "The five stages stay the same. The tools and workflow change to fit each project.",
       uses: {
-        ai: { title: "AI Video Production", body: "Characters, scenes, storyboards and generation workflows." },
-        scale: { title: "Scalable Content", body: "Template-based production for large sets of video variations." },
+        ai: { title: "AI Video Production", body: "Workflows for generating characters and scenes and developing storyboards." },
+        scale: { title: "Scalable Content", body: "Templates for producing many versions of a video." },
         automation: { title: "Custom Automation", body: "Connected tools, structured data and repeatable production processes." }
       }
     },
     about: {
       eyebrow: "About",
-      body: "I’m based near Paris and have spent the past six years working in video production. My experience connects motion, filmmaking, AI-assisted production and the systems that make complex projects clear and repeatable."
+      body: "I’m based near Paris and have worked in video production for six years. I work across motion design, filmmaking and AI-assisted production, and I build workflows that teams can reuse."
     },
     contact: {
       eyebrow: "Contact", title: "Let’s discuss your next project.",
-      body: "For roles, freelance work, collaborations and pipeline projects.",
+      body: "I’m open to job opportunities, freelance projects and creative collaborations.",
       labels: { email: "Email", linkedin: "LinkedIn", telegram: "Telegram", phone: "Phone", upwork: "Upwork", whatsapp: "WhatsApp" },
       upworkPending: "Alex on Upwork"
     },
-    dialog: { loading: "Loading video…", role: "Role", pipeline: "Pipeline", year: "Year", yes: "Custom pipeline used" },
+    showreel: "Showreel",
+    dialog: { loading: "Loading video…", role: "My role", pipeline: "Workflow", year: "Year", yes: "I used a custom workflow for this project." },
     footer: { backToTop: "Back to top ↑" },
     errors: { projects: "The project list could not be loaded." }
   },
   fr: {
     meta: {
-      title: "Oleksandr Sliesariev — Motion, vidéo IA et pipelines de production",
-      description: "Portfolio d’Oleksandr Sliesariev : motion design, vidéo IA et pipelines de production concrets."
+      title: "Oleksandr Sliesariev — Motion design, vidéo IA et automatisation de la production",
+      description: "Portfolio d’Oleksandr Sliesariev : motion design, production vidéo assistée par l’IA et automatisation sur mesure."
     },
     accessibility: {
       skipToWork: "Aller aux projets",
       home: "Oleksandr Sliesariev — accueil",
-      animateLogo: "Animer le logo keyframe",
+      animateLogo: "Animer le logo",
       primaryNavigation: "Navigation principale",
       language: "Langue",
       disciplines: "Disciplines",
       projectFilters: "Filtres des projets",
       motionGallery: "Galerie de projets en motion design",
       aiGallery: "Galerie de projets vidéo IA",
-      pipelineDiagram: "Exemple de pipeline de production créative",
-      pipelineApplications: "Applications du pipeline",
+      pipelineDiagram: "Les cinq étapes de production",
+      pipelineApplications: "Exemples d’application de la méthode",
       closeProject: "Fermer le projet",
+      closeShowreel: "Fermer la bande démo",
       upworkPending: "Profil Upwork"
     },
-    nav: { work: "Projets", pipeline: "Pipeline", about: "À propos", contact: "Contact" },
+    nav: { work: "Projets", pipeline: "Méthode", about: "À propos", contact: "Contact" },
     cv: {
       group: "Curriculum vitae",
-      toggleOpen: "Afficher les actions du CV",
-      toggleClose: "Masquer les actions du CV",
+      toggleOpen: "Afficher les options du CV",
+      toggleClose: "Masquer les options du CV",
       view: "Voir le CV",
       viewAria: "Ouvrir le CV dans un nouvel onglet",
       download: "Télécharger le CV",
@@ -152,37 +160,41 @@ const copy = {
     hero: {
       eyebrow: "Oleksandr Sliesariev",
       title: "Portfolio",
-      specialty: "Motion designer & spécialiste de la production vidéo IA",
-      body: "Je combine direction visuelle, motion design et workflows assistés par l’IA pour créer des films, des campagnes et des systèmes de production évolutifs.",
-      primaryCta: "Voir les projets", secondaryCta: "Voir ma méthode", scroll: "Faire défiler pour explorer",
-      roles: { motion: "Motion design", ai: "Vidéo IA", pipeline: "Pipelines de production" }
+      specialty: "Motion designer et spécialiste de la production vidéo assistée par l’IA",
+      body: "J’associe direction artistique, motion design et IA pour réaliser des films et des campagnes, et pour créer des méthodes de production adaptées aux projets à grande échelle.",
+      primaryCta: "Voir les projets", secondaryCta: "Découvrir ma méthode", scroll: "Faites défiler pour découvrir les projets",
+      roles: { motion: "Motion design", ai: "Vidéo IA", pipeline: "Automatisation de la production" }
     },
     work: {
-      eyebrow: "Projets", approach: "Approche", format: "Format",
-      motion: { title: "Motion design", body: "Films explicatifs, publicités et systèmes visuels construits autour du rythme, de la clarté et du geste." },
-      ai: { title: "Vidéo IA", body: "Films et campagnes façonnés par la génération d’images, l’itération et le contrôle de production." },
-      playProject: "Lire le projet", viewDetails: "Détails du projet",
+      eyebrow: "Sélection de projets", approach: "Approche", format: "Format",
+      motion: { title: "Motion design", body: "Vidéos explicatives, publicités et identités visuelles animées." },
+      ai: { title: "Vidéo IA", body: "Films et campagnes réalisés avec des images et des séquences générées par l’IA." },
+      playProject: "Lire la vidéo", viewDetails: "À propos du projet",
       emptySection: "Les projets de cette section sont en préparation.",
+      chooseVideo: "Choisir une vidéo",
+      previousVideo: "Vidéo précédente",
+      nextVideo: "Vidéo suivante",
+      videoPosition: "Vidéo {current} sur {total}",
       reset: "Réinitialiser", empty: "Aucun projet ne correspond aux deux filtres.", showAll: "Afficher tous les projets",
-      oneResult: "1 projet", manyResults: "{count} projets", openProject: "Ouvrir le projet"
+      oneResult: "1 projet", manyResults: "{count} projets", selectProject: "Sélectionner la vidéo"
     },
     filters: {
       all: "Tous", ai: "Vidéo IA", motion: "Motion design",
-      advertising: "Publicité", explainer: "Explicatif", guide: "Guide", film: "Cinéma", pipeline: "Pipeline"
+      advertising: "Publicité", explainer: "Vidéo explicative", guide: "Guide", film: "Film", pipeline: "Production sur mesure"
     },
     pipeline: {
-      eyebrow: "Principe du pipeline",
-      title: "Pipelines de production assistés par l’IA",
-      subtitle: "J’organise des processus créatifs complexes et les améliore avec des combinaisons concrètes d’IA, de modèles, de scripts et d’outils du quotidien.",
+      eyebrow: "Méthode de production",
+      title: "Automatisation de la production vidéo",
+      subtitle: "Je crée des méthodes de production qui combinent IA, modèles et scripts pour simplifier les projets complexes et faciliter leur reproduction.",
       intro: "Il n’existe pas de pipeline universel. Chaque système est conçu pour le projet ; le principe en cinq étapes reste le même.",
       steps: { analyze: "Analyser", organize: "Organiser", connect: "Connecter", optimize: "Optimiser", deliver: "Livrer" },
       actions: { brief: "Comprendre", workflow: "Planifier", production: "Construire", automation: "Automatiser", delivery: "Livrer" },
       details: {
-        analyze: "Tâche, objectifs et contraintes",
-        organize: "Étapes claires et structure du processus",
+        analyze: "Brief, objectifs et contraintes",
+        organize: "Définir les étapes de production",
         connect: "Outils, modèles et IA",
         optimize: "Réduire les tâches manuelles répétitives",
-        deliver: "Un workflow concret et opérationnel",
+        deliver: "Remettre à l’équipe une méthode prête à l’emploi",
         brief: "Clarifier l’objectif, le public, les formats et le volume de contenu.",
         workflow: "Définir les étapes, les outils, les rôles et les contrôles qualité.",
         production: "Créer les modèles, prompts, références et un système visuel cohérent.",
@@ -190,234 +202,35 @@ const copy = {
         delivery: "Fournir les vidéos finalisées, la documentation et un système réutilisable par l’équipe."
       },
       concepts: {
-        analyze: "Assistants IA · Recherche · Briefing · Cartographie des processus",
+        analyze: "Assistants IA · Recherche · Brief · Cartographie des processus",
         organize: "Feuilles de calcul · Bases de données · Gestion de projet",
         connect: "Systèmes IA · Automatisation · Bases de données · Logiciels créatifs",
         optimize: "Modèles · Production par lots · Scripts · Contrôle qualité",
         deliver: "Documentation · Collaboration · Gestion des ressources · Transmission"
       },
       toolListLabel: "Outils courants",
-      scrollHint: "Faites défiler pour construire le système",
-      usesIntro: "Le même principe s’adapte à différents besoins de production sans imposer une structure rigide unique à chaque projet.",
+      scrollHint: "Faites défiler pour découvrir les cinq étapes",
+      usesIntro: "Les cinq étapes restent les mêmes. Les outils et la méthode s’adaptent à chaque projet.",
       uses: {
-        ai: { title: "Production vidéo par IA", body: "Personnages, scènes, storyboards et workflows de génération." },
-        scale: { title: "Contenu à grande échelle", body: "Production à partir de modèles pour décliner de nombreuses vidéos." },
-        automation: { title: "Automatisation sur mesure", body: "Outils connectés, données structurées et processus reproductibles." }
+        ai: { title: "Production vidéo assistée par l’IA", body: "Création de storyboards, de personnages et de scènes à l’aide de l’IA." },
+        scale: { title: "Production à grande échelle", body: "Des modèles pour décliner une vidéo en de nombreuses versions." },
+        automation: { title: "Automatisation sur mesure", body: "Des outils qui communiquent entre eux, des données structurées et des étapes reproductibles." }
       }
     },
     about: {
       eyebrow: "À propos",
-      body: "Je vis près de Paris et travaille dans la production vidéo depuis six ans. Mon expérience réunit le motion design, la réalisation, la production assistée par l’IA et la conception de systèmes qui rendent les projets complexes plus clairs et reproductibles."
+      body: "Je vis près de Paris et je travaille dans la production vidéo depuis six ans. Je fais du motion design, de la réalisation et de la production assistée par l’IA, et je conçois des méthodes de travail que les équipes peuvent réutiliser."
     },
     contact: {
       eyebrow: "Contact", title: "Parlons de votre prochain projet.",
-      body: "Pour un poste, une mission freelance, une collaboration ou un projet de pipeline.",
+      body: "Je suis ouvert aux opportunités d’emploi, aux missions en freelance et aux collaborations créatives.",
       labels: { email: "E-mail", linkedin: "LinkedIn", telegram: "Telegram", phone: "Téléphone", upwork: "Upwork", whatsapp: "WhatsApp" },
       upworkPending: "Alex sur Upwork"
     },
-    dialog: { loading: "Chargement de la vidéo…", role: "Rôle", pipeline: "Pipeline", year: "Année", yes: "Pipeline personnalisé utilisé" },
+    showreel: "Bande démo",
+    dialog: { loading: "Chargement de la vidéo…", role: "Mon rôle", pipeline: "Méthode de production", year: "Année", yes: "J’ai utilisé une méthode de production sur mesure pour ce projet." },
     footer: { backToTop: "Retour en haut ↑" },
     errors: { projects: "Impossible de charger la liste des projets." }
-  },
-  uk: {
-    meta: {
-      title: "Oleksandr Sliesariev — Motion design, AI-відео та продакшн-пайплайни",
-      description: "Портфоліо Oleksandr Sliesariev: motion design, AI-відео та практичні продакшн-пайплайни."
-    },
-    accessibility: {
-      skipToWork: "Перейти до робіт",
-      home: "Олександр Слєсарєв — головна",
-      animateLogo: "Анімувати логотип-кіфрейм",
-      primaryNavigation: "Основна навігація",
-      language: "Мова",
-      disciplines: "Напрями",
-      projectFilters: "Фільтри проєктів",
-      motionGallery: "Галерея motion design робіт",
-      aiGallery: "Галерея AI-відео",
-      pipelineDiagram: "Приклад креативного виробничого пайплайна",
-      pipelineApplications: "Застосування пайплайна",
-      closeProject: "Закрити проєкт",
-      upworkPending: "Профіль Upwork"
-    },
-    nav: { work: "Роботи", pipeline: "Пайплайн", about: "Про мене", contact: "Контакти" },
-    cv: {
-      group: "Резюме",
-      toggleOpen: "Показати дії з CV",
-      toggleClose: "Сховати дії з CV",
-      view: "Переглянути CV",
-      viewAria: "Відкрити CV у новій вкладці",
-      download: "Завантажити CV",
-      downloadAria: "Завантажити CV у форматі PDF"
-    },
-    hero: {
-      eyebrow: "Oleksandr Sliesariev",
-      title: "Портфоліо",
-      specialty: "Motion Designer та спеціаліст з AI-відеопродакшну",
-      body: "Я поєдную візуальне керівництво, motion design і робочі процеси з підтримкою ШІ, щоб створювати фільми, кампанії та масштабовані виробничі системи.",
-      primaryCta: "Переглянути роботи", secondaryCta: "Як я працюю", scroll: "Гортайте, щоб переглянути",
-      roles: { motion: "Motion design", ai: "AI-відео", pipeline: "Виробничі пайплайни" }
-    },
-    work: {
-      eyebrow: "Роботи", approach: "Підхід", format: "Формат",
-      motion: { title: "Motion design", body: "Експлейнери, реклама й візуальні системи, побудовані навколо ритму, ясності та майстерності." },
-      ai: { title: "AI-відео", body: "Фільми й кампанії, створені через генерацію зображень, ітерації та контроль виробництва." },
-      playProject: "Відтворити проєкт", viewDetails: "Деталі проєкту",
-      emptySection: "Проєкти для цього розділу ще готуються.",
-      reset: "Скинути фільтри", empty: "Немає проєктів, що відповідають обом фільтрам.", showAll: "Показати всі проєкти",
-      oneResult: "1 проєкт", manyResults: "{count} проєкти", openProject: "Відкрити проєкт"
-    },
-    filters: {
-      all: "Усі", ai: "AI-відео", motion: "Motion design",
-      advertising: "Реклама", explainer: "Експлейнер", guide: "Гайд", film: "Кіно", pipeline: "Пайплайн"
-    },
-    pipeline: {
-      eyebrow: "Принцип пайплайна",
-      title: "Продакшн-пайплайни на основі ШІ",
-      subtitle: "Я організовую складні творчі процеси й покращую їх практичними поєднаннями ШІ, шаблонів, скриптів і повсякденних інструментів.",
-      intro: "Універсального пайплайна не існує. Кожна система проєктується під конкретний проєкт; принцип із п’яти етапів залишається незмінним.",
-      steps: { analyze: "Аналіз", organize: "Організація", connect: "Поєднання", optimize: "Оптимізація", deliver: "Результат" },
-      actions: { brief: "Зрозуміти", workflow: "Спланувати", production: "Побудувати", automation: "Автоматизувати", delivery: "Передати" },
-      details: {
-        analyze: "Завдання, цілі й обмеження",
-        organize: "Зрозумілі етапи та структура процесу",
-        connect: "Інструменти, шаблони й ШІ",
-        optimize: "Менше повторюваної ручної роботи",
-        deliver: "Практичний робочий процес",
-        brief: "Уточнити завдання, аудиторію, формати й обсяг контенту.",
-        workflow: "Визначити етапи, інструменти, ролі та контроль якості.",
-        production: "Створити шаблони, промпти, референси та цілісну візуальну систему.",
-        automation: "Поєднати ШІ, структуровані дані й пакетне виробництво для повторюваного результату.",
-        delivery: "Передати готові відео, документацію та систему, яку команда зможе використовувати повторно."
-      },
-      concepts: {
-        analyze: "ШІ-асистенти · Дослідження · Брифінг · Мапування процесів",
-        organize: "Таблиці · Бази даних · Управління проєктами",
-        connect: "ШІ-системи · Автоматизація · Бази даних · Креативне ПЗ",
-        optimize: "Шаблони · Пакетне виробництво · Скрипти · Контроль якості",
-        deliver: "Документація · Співпраця · Керування ресурсами · Передача"
-      },
-      toolListLabel: "Типові інструменти",
-      scrollHint: "Гортайте, щоб побудувати систему",
-      usesIntro: "Той самий принцип адаптується до різних виробничих потреб, не змушуючи підганяти кожен проєкт під одну жорстку схему.",
-      uses: {
-        ai: { title: "Відеопродакшн із ШІ", body: "Персонажі, сцени, сторіборди й процеси генерації." },
-        scale: { title: "Контент у масштабі", body: "Виробництво на основі шаблонів для великої кількості відеоваріацій." },
-        automation: { title: "Автоматизація під задачу", body: "Поєднані інструменти, структуровані дані й повторювані виробничі процеси." }
-      }
-    },
-    about: {
-      eyebrow: "Про мене",
-      body: "Я живу неподалік Парижа й уже шість років працюю у відеовиробництві. Мій досвід поєднує моушн-дизайн, створення фільмів, продакшн із підтримкою ШІ та системи, що роблять складні проєкти зрозумілими й відтворюваними."
-    },
-    contact: {
-      eyebrow: "Контакти", title: "Обговорімо ваш наступний проєкт.",
-      body: "Для вакансій, фриланс-проєктів, співпраці та розробки пайплайнів.",
-      labels: { email: "Пошта", linkedin: "LinkedIn", telegram: "Telegram", phone: "Телефон", upwork: "Upwork", whatsapp: "WhatsApp" },
-      upworkPending: "Алекс на Upwork"
-    },
-    dialog: { loading: "Завантаження відео…", role: "Роль", pipeline: "Пайплайн", year: "Рік", yes: "Використано власний пайплайн" },
-    footer: { backToTop: "На початок ↑" },
-    errors: { projects: "Не вдалося завантажити список проєктів." }
-  },
-  ru: {
-    meta: {
-      title: "Oleksandr Sliesariev — Motion design, AI-видео и продакшн-пайплайны",
-      description: "Портфолио Oleksandr Sliesariev: motion design, AI-видео и практичные продакшн-пайплайны."
-    },
-    accessibility: {
-      skipToWork: "Перейти к работам",
-      home: "Александр Слесарев — главная",
-      animateLogo: "Анимировать логотип-кифрейм",
-      primaryNavigation: "Основная навигация",
-      language: "Язык",
-      disciplines: "Направления",
-      projectFilters: "Фильтры проектов",
-      motionGallery: "Галерея работ по motion design",
-      aiGallery: "Галерея AI-видео",
-      pipelineDiagram: "Пример креативного производственного пайплайна",
-      pipelineApplications: "Применение пайплайна",
-      closeProject: "Закрыть проект",
-      upworkPending: "Профиль Upwork"
-    },
-    nav: { work: "Работы", pipeline: "Пайплайн", about: "Обо мне", contact: "Контакты" },
-    cv: {
-      group: "Резюме",
-      toggleOpen: "Показать действия с CV",
-      toggleClose: "Скрыть действия с CV",
-      view: "Открыть CV",
-      viewAria: "Открыть CV в новой вкладке",
-      download: "Скачать CV",
-      downloadAria: "Скачать CV в формате PDF"
-    },
-    hero: {
-      eyebrow: "Oleksandr Sliesariev",
-      title: "Портфолио",
-      specialty: "Motion Designer и специалист по AI-видеопродакшну",
-      body: "Я объединяю визуальное руководство, motion design и рабочие процессы с поддержкой ИИ, чтобы создавать фильмы, кампании и масштабируемые производственные системы.",
-      primaryCta: "Смотреть работы", secondaryCta: "Как я работаю", scroll: "Прокрутите для просмотра",
-      roles: { motion: "Motion design", ai: "AI-видео", pipeline: "Производственные пайплайны" }
-    },
-    work: {
-      eyebrow: "Работы", approach: "Подход", format: "Формат",
-      motion: { title: "Motion design", body: "Эксплейнеры, реклама и визуальные системы, построенные вокруг ритма, ясности и мастерства." },
-      ai: { title: "AI-видео", body: "Фильмы и кампании, созданные через генерацию изображений, итерации и контроль производства." },
-      playProject: "Запустить проект", viewDetails: "Описание проекта",
-      emptySection: "Проекты для этого раздела ещё готовятся.",
-      reset: "Сбросить фильтры", empty: "Нет проектов, подходящих под оба фильтра.", showAll: "Показать все проекты",
-      oneResult: "1 проект", manyResults: "{count} проекта", openProject: "Открыть проект"
-    },
-    filters: {
-      all: "Все", ai: "AI-видео", motion: "Motion design",
-      advertising: "Реклама", explainer: "Эксплейнер", guide: "Гайд", film: "Кино", pipeline: "Пайплайн"
-    },
-    pipeline: {
-      eyebrow: "Принцип пайплайна",
-      title: "Продакшн-пайплайны на основе ИИ",
-      subtitle: "Я организую сложные творческие процессы и улучшаю их практичными сочетаниями ИИ, шаблонов, скриптов и повседневных инструментов.",
-      intro: "Универсального пайплайна не существует. Каждая система проектируется под конкретную задачу; принцип из пяти этапов остаётся неизменным.",
-      steps: { analyze: "Анализ", organize: "Организация", connect: "Связи", optimize: "Оптимизация", deliver: "Результат" },
-      actions: { brief: "Понять", workflow: "Спланировать", production: "Собрать", automation: "Автоматизировать", delivery: "Передать" },
-      details: {
-        analyze: "Задача, цели и ограничения",
-        organize: "Понятные этапы и структура процесса",
-        connect: "Инструменты, шаблоны и ИИ",
-        optimize: "Меньше повторяющейся ручной работы",
-        deliver: "Практичный рабочий процесс",
-        brief: "Уточнить задачу, аудиторию, форматы и объём контента.",
-        workflow: "Определить этапы, инструменты, роли и контроль качества.",
-        production: "Создать шаблоны, промпты, референсы и целостную визуальную систему.",
-        automation: "Связать ИИ, структурированные данные и пакетное производство для повторяемого результата.",
-        delivery: "Передать готовые видео, документацию и систему, которую команда сможет использовать повторно."
-      },
-      concepts: {
-        analyze: "ИИ-ассистенты · Исследование · Брифинг · Карта процесса",
-        organize: "Таблицы · Базы данных · Управление проектами",
-        connect: "ИИ-системы · Автоматизация · Базы данных · Креативное ПО",
-        optimize: "Шаблоны · Пакетное производство · Скрипты · Контроль качества",
-        deliver: "Документация · Совместная работа · Управление материалами · Передача"
-      },
-      toolListLabel: "Типичные инструменты",
-      scrollHint: "Прокручивайте, чтобы собрать систему",
-      usesIntro: "Один и тот же принцип адаптируется к разным производственным задачам, не заставляя подгонять каждый проект под одну жёсткую схему.",
-      uses: {
-        ai: { title: "Видеопродакшн с ИИ", body: "Персонажи, сцены, раскадровки и процессы генерации." },
-        scale: { title: "Контент в масштабе", body: "Производство на основе шаблонов для большого количества вариантов видео." },
-        automation: { title: "Автоматизация под задачу", body: "Связанные инструменты, структурированные данные и повторяемые производственные процессы." }
-      }
-    },
-    about: {
-      eyebrow: "Обо мне",
-      body: "Я живу недалеко от Парижа и уже шесть лет работаю в видеопроизводстве. Мой опыт объединяет моушн-дизайн, создание фильмов, продакшн с поддержкой ИИ и системы, которые делают сложные проекты понятными и воспроизводимыми."
-    },
-    contact: {
-      eyebrow: "Контакты", title: "Обсудим ваш следующий проект.",
-      body: "Для вакансий, фриланс-проектов, сотрудничества и разработки пайплайнов.",
-      labels: { email: "Почта", linkedin: "LinkedIn", telegram: "Telegram", phone: "Телефон", upwork: "Upwork", whatsapp: "WhatsApp" },
-      upworkPending: "Алекс на Upwork"
-    },
-    dialog: { loading: "Загрузка видео…", role: "Роль", pipeline: "Пайплайн", year: "Год", yes: "Использован собственный пайплайн" },
-    footer: { backToTop: "Наверх ↑" },
-    errors: { projects: "Не удалось загрузить список проектов." }
   }
 };
 
@@ -506,6 +319,7 @@ const elements = {
   dialogShort: document.querySelector("[data-dialog-short]"),
   dialogFull: document.querySelector("[data-dialog-full]"),
   dialogRole: document.querySelector("[data-dialog-role]"),
+  dialogRoleRow: document.querySelector("[data-dialog-role-row]"),
   dialogPipeline: document.querySelector("[data-dialog-pipeline]"),
   dialogPipelineRow: document.querySelector("[data-dialog-pipeline-row]"),
   dialogYear: document.querySelector("[data-dialog-year]"),
@@ -517,7 +331,7 @@ const elements = {
 
 function getInitialLanguage() {
   const urlLanguage = new URL(window.location.href).searchParams.get("lang");
-  if (LANGUAGES.includes(urlLanguage)) return urlLanguage;
+  if (urlLanguage !== null) return LANGUAGES.includes(urlLanguage) ? urlLanguage : DEFAULT_LANGUAGE;
 
   try {
     const storedLanguage = window.localStorage.getItem("portfolio-language");
@@ -538,7 +352,7 @@ function getCopy(path, language = state.language) {
 function getLocalized(field, language = state.language) {
   if (field == null) return "";
   if (typeof field === "string") return field;
-  return field[language] || field[DEFAULT_LANGUAGE] || Object.values(field).find(Boolean) || "";
+  return field[language] || field[DEFAULT_LANGUAGE] || "";
 }
 
 function getVimeoId(url = "") {
@@ -709,7 +523,7 @@ function initVimeoShowreel(reel) {
     url.searchParams.set("autoplay", "0");
     url.searchParams.set("loop", "1");
     url.searchParams.set("transparent", "1");
-    iframe.title = "Showreel";
+    iframe.title = getCopy("showreel");
     iframe.tabIndex = -1;
     iframe.allow = "autoplay";
     iframe.className = "hero-showreel-frame";
@@ -728,7 +542,7 @@ function initVimeoShowreel(reel) {
     const url = new URL(getVimeoEmbedUrl(reel.vimeoUrl));
     url.searchParams.set("muted", "0");
     const playback = document.createElement("iframe");
-    playback.title = "Showreel";
+    playback.title = getCopy("showreel");
     playback.allow = "autoplay; fullscreen; picture-in-picture";
     playback.allowFullscreen = true;
     playback.src = url.href;
@@ -1138,11 +952,24 @@ function setShowcaseBusy(technique, busy) {
   if (!gallery) return;
   gallery.setAttribute("aria-busy", String(busy));
   gallery.querySelectorAll("button").forEach((item) => {
-    item.disabled = busy || item.getAttribute("aria-pressed") === "true";
+    item.disabled = busy;
   });
 }
 
 function selectShowcaseVideo(technique, index, button, icon) {
+  if (window.matchMedia(COMPACT_GALLERY).matches) {
+    const restoreFocus = document.activeElement === button;
+    state.showcaseSelection[technique] = index;
+    renderShowcase(technique);
+    if (restoreFocus) {
+      elements.showcaseGalleries[technique].children[index]?.focus({ preventScroll: true });
+    }
+    if (keyframes3D) keyframes3D.playWorks(technique);
+    else kickShowcaseKeyframe(technique);
+    requestLayoutMeasure();
+    return;
+  }
+
   if (!keyframes3D) {
     kickShowcaseKeyframe(technique);
     runMorphAction(button, icon, () => {
@@ -1265,7 +1092,8 @@ function createShowcaseFeature(video, technique) {
 
   const meta = document.createElement("p");
   meta.className = "showcase-meta";
-  meta.textContent = `${getCopy("dialog.role")}: ${getLocalized(video.role)}${video.year ? ` · ${video.year}` : ""}`;
+  const role = getLocalized(video.role);
+  meta.textContent = [role && `${getCopy("dialog.role")}: ${role}`, video.year].filter(Boolean).join(" · ");
 
   const details = document.createElement("button");
   details.type = "button";
@@ -1277,7 +1105,9 @@ function createShowcaseFeature(video, technique) {
   details.addEventListener("click", () => runMorphAction(details, detailsIcon.querySelector("path"), () => openDialog(video, details)));
   bindMorphHover(details, detailsIcon.querySelector("path"));
 
-  info.append(tags, title, description, fullDescription, meta, details);
+  info.append(tags, title, description, fullDescription);
+  if (meta.textContent) info.append(meta);
+  info.append(details);
   feature.append(preview, info);
   return feature;
 }
@@ -1287,9 +1117,8 @@ function createGalleryItem(video, index, active, technique) {
   const button = document.createElement("button");
   button.type = "button";
   button.className = `gallery-item${active ? " is-active" : ""}`;
-  button.disabled = active;
   button.setAttribute("aria-pressed", String(active));
-  button.setAttribute("aria-label", `${getCopy("work.openProject")}: ${getLocalized(video.title)}`);
+  button.setAttribute("aria-label", `${getCopy("work.selectProject")}: ${getLocalized(video.title)}`);
 
   const thumb = document.createElement("span");
   thumb.className = "gallery-thumb";
@@ -1327,6 +1156,7 @@ function renderShowcase(technique) {
     stage.replaceChildren();
     gallery.replaceChildren();
     stage.setAttribute("aria-busy", "true");
+    updateGalleryNavigation(technique, 0, 0);
     return;
   }
 
@@ -1338,15 +1168,38 @@ function renderShowcase(technique) {
     stage.replaceChildren(message);
     gallery.replaceChildren();
     stage.setAttribute("aria-busy", "false");
+    updateGalleryNavigation(technique, 0, 0);
     return;
   }
 
   const selected = clamp(state.showcaseSelection[technique] || 0, 0, videos.length - 1);
   state.showcaseSelection[technique] = selected;
   stage.replaceChildren(createShowcaseFeature(videos[selected], technique));
+  const previousScroll = gallery.scrollLeft;
   gallery.replaceChildren(...videos.map((video, index) => createGalleryItem(video, index, index === selected, technique)));
+  if (window.matchMedia(COMPACT_GALLERY).matches) {
+    gallery.scrollLeft = gallery.children[selected].offsetLeft;
+  } else {
+    gallery.scrollLeft = previousScroll;
+  }
   stage.setAttribute("aria-busy", "false");
   setShowcaseBusy(technique, state.showcaseAnimating[technique]);
+  updateGalleryNavigation(technique, selected, videos.length);
+}
+
+function updateGalleryNavigation(technique, selected, count) {
+  const nav = elements.showcaseSections[technique]?.querySelector("[data-gallery-navigation]");
+  if (!nav) return;
+  nav.hidden = count < 2;
+  nav.querySelectorAll("[data-gallery-step]").forEach((button) => {
+    const target = selected + Number(button.dataset.galleryStep);
+    button.setAttribute("aria-disabled", String(target < 0 || target >= count));
+  });
+  const position = nav.querySelector("[data-gallery-position]");
+  position.textContent = count ? `${String(selected + 1).padStart(2, "0")} / ${String(count).padStart(2, "0")}` : "";
+  nav.querySelector("[data-gallery-status]").textContent = count
+    ? getCopy("work.videoPosition").replace("{current}", selected + 1).replace("{total}", count)
+    : "";
 }
 
 function renderShowcases() {
@@ -1356,11 +1209,11 @@ function renderShowcases() {
 }
 
 function fillDialog(video, { reloadVideo = true } = {}) {
-  const vimeoId = getVimeoId(video.vimeoUrl);
   elements.dialogTitle.textContent = getLocalized(video.title);
   elements.dialogShort.textContent = getLocalized(video.shortDescription);
   elements.dialogFull.textContent = getLocalized(video.fullDescription);
   elements.dialogRole.textContent = getLocalized(video.role);
+  elements.dialogRoleRow.hidden = !elements.dialogRole.textContent;
   elements.dialogYear.textContent = video.year || "";
   elements.dialogYearRow.hidden = !video.year;
 
@@ -2037,10 +1890,11 @@ function bindCvWidget() {
 
   let pinnedOpen = false;
   let hoverOpen = false;
-  let focusOpen = false;
+  let suppressHover = false;
+  let hoverCloseTimer;
 
   const syncOpen = () => {
-    const open = pinnedOpen || hoverOpen || focusOpen;
+    const open = pinnedOpen || hoverOpen;
     widget.classList.toggle("is-open", open);
     trigger.setAttribute("aria-expanded", String(open));
     trigger.setAttribute("aria-label", getCopy(open ? "cv.toggleClose" : "cv.toggleOpen"));
@@ -2049,39 +1903,60 @@ function bindCvWidget() {
     keyframes3D?.setCvOpen(open);
   };
 
+  const close = () => {
+    window.clearTimeout(hoverCloseTimer);
+    pinnedOpen = false;
+    hoverOpen = false;
+    suppressHover = trigger.matches(":hover");
+    syncOpen();
+  };
+
   trigger.addEventListener("click", () => {
-    pinnedOpen = !pinnedOpen;
+    if (pinnedOpen) {
+      close();
+      return;
+    }
+    pinnedOpen = true;
     syncOpen();
   });
 
-  widget.addEventListener("pointerenter", (event) => {
-    if (event.pointerType && !["mouse", "pen"].includes(event.pointerType)) return;
+  // Real mouse movement opens the hover preview; reload, focus and touch do not.
+  trigger.addEventListener("pointermove", (event) => {
+    if (event.pointerType !== "mouse" || event.buttons || hoverOpen || suppressHover) return;
     hoverOpen = true;
     syncOpen();
   });
 
-  widget.addEventListener("pointerleave", () => {
-    hoverOpen = false;
-    syncOpen();
+  widget.addEventListener("pointerenter", (event) => {
+    if (event.pointerType === "mouse") window.clearTimeout(hoverCloseTimer);
   });
 
-  widget.addEventListener("focusin", () => {
-    focusOpen = true;
-    syncOpen();
+  widget.addEventListener("pointerleave", (event) => {
+    if (event.pointerType !== "mouse") return;
+    suppressHover = false;
+    window.clearTimeout(hoverCloseTimer);
+    // Keep the links accessible while the pointer moves from the trigger.
+    hoverCloseTimer = window.setTimeout(() => {
+      if (actions.contains(document.activeElement)) pinnedOpen = true;
+      hoverOpen = false;
+      syncOpen();
+    }, 260);
   });
 
   widget.addEventListener("focusout", () => {
     queueMicrotask(() => {
-      if (widget.contains(document.activeElement)) return;
-      focusOpen = false;
-      syncOpen();
+      if (!widget.contains(document.activeElement)) close();
     });
   });
 
   document.addEventListener("click", (event) => {
-    if (widget.contains(event.target)) return;
-    pinnedOpen = false;
-    syncOpen();
+    if (!widget.contains(event.target)) close();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || (!pinnedOpen && !hoverOpen)) return;
+    if (actions.contains(document.activeElement)) trigger.focus({ preventScroll: true });
+    close();
   });
 
   syncOpen();
@@ -2214,6 +2089,17 @@ function bindEvents() {
 
   document.querySelectorAll("[data-language]").forEach((button) => {
     button.addEventListener("click", () => setLanguage(button.dataset.language));
+  });
+
+  Object.entries(elements.showcaseSections).forEach(([technique, section]) => {
+    section?.querySelectorAll("[data-gallery-step]").forEach((button) => {
+      button.addEventListener("click", () => {
+        if (button.getAttribute("aria-disabled") === "true" || state.showcaseAnimating[technique]) return;
+        const index = state.showcaseSelection[technique] + Number(button.dataset.galleryStep);
+        const card = elements.showcaseGalleries[technique]?.children[index];
+        if (card) selectShowcaseVideo(technique, index, card, card.querySelector("path"));
+      });
+    });
   });
 
   bindPipelineDetails();

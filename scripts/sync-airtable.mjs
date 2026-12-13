@@ -1,10 +1,14 @@
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { readFile, rename, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 
 const tableUrl = "https://api.airtable.com/v0/appwkIprRtZWkDldP/tbleu9cMzwlJOVQuO";
 const projectsViewId = "viwoBXzZ6RN55dFMV";
 const catalogPath = fileURLToPath(new URL("../data/videos.json", import.meta.url));
-const languages = ["en", "fr", "uk", "ru"];
+const languages = ["en", "fr"];
+const localizedFields = ["title", "shortDescription", "fullDescription", "role", "pipelineNote"];
+const reviewedCopy = JSON.parse(readFileSync(new URL("./reviewed-project-copy.json", import.meta.url), "utf8"));
 const techniques = { Motion: ["motion"], AI: ["ai"], Hybrid: ["motion", "ai"] };
 const formats = { Advertising: "advertising", Explainer: "explainer", Guide: "guide", Film: "film" };
 
@@ -27,6 +31,23 @@ function vimeoUrl(value) {
   return `https://vimeo.com/${match[1]}${hash ? `/${hash}` : ""}`;
 }
 
+export function preparePublicCopy(video) {
+  const edits = reviewedCopy[new URL(video.vimeoUrl).pathname.split("/")[1]] || {};
+  const prepared = { ...video };
+  for (const field of localizedFields) {
+    const entries = languages.flatMap((language) => {
+      const original = video[field]?.[language];
+      if (!original) return [];
+      const review = edits[`${field}.${language}`];
+      // Airtable remains authoritative: a later change or deletion always wins.
+      const matchesReview = review && createHash("sha256").update(original).digest("hex") === review[0];
+      return [[language, matchesReview ? review[1] : original]];
+    });
+    prepared[field] = Object.fromEntries(entries);
+  }
+  return prepared;
+}
+
 export function makeCatalog(records, existing) {
   const thumbnails = new Map(
     existing.filter((video) => video.thumbnail && video.vimeoUrl)
@@ -46,7 +67,7 @@ export function makeCatalog(records, existing) {
       const videoTechniques = techniques[fields.Technique];
       if (!reel && !title.en) throw new Error("Title EN is required.");
       if (!reel && !videoTechniques) throw new Error("Select Motion, AI or Hybrid.");
-      return {
+      return preparePublicCopy({
         vimeoUrl: url,
         thumbnail: thumbnails.get(url),
         order: Number.isFinite(fields.Order) ? fields.Order : undefined,
@@ -63,7 +84,7 @@ export function makeCatalog(records, existing) {
         featured: fields.Featured === true,
         published: true,
         contentType: reel ? "showreel" : "project"
-      };
+      });
     } catch (error) {
       throw new Error(`Airtable record ${id}: ${error.message}`);
     }

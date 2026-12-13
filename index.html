@@ -4,32 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f6f2">
-  <meta name="description" content="Portfolio of Oleksandr Sliesariev: motion design, AI video and practical production pipelines.">
+  <meta name="description" content="Oleksandr Sliesariev’s portfolio: motion design, AI-assisted video and custom production workflows.">
   <title>Oleksandr Sliesariev — Motion, AI Video &amp; Production Pipelines</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=contacts-icons">
+  <link rel="stylesheet" href="styles.css?v=compact-hero">
 </head>
 <body>
   <a class="skip-link" href="#work" data-i18n="accessibility.skipToWork">Skip to work</a>
 
   <header class="site-header" data-header>
-    <div class="cv-widget" role="group" aria-label="Curriculum vitae" data-i18n-aria="cv.group" data-cv-widget>
-      <button class="cv-widget-trigger" type="button" aria-label="Show CV options" data-i18n-aria="cv.toggleOpen" aria-expanded="false" aria-controls="cv-widget-actions" data-cv-widget-trigger>
-        <span class="section-kf cv-widget-kf" data-cv-keyframe aria-hidden="true"></span>
-        <span class="cv-widget-caption" aria-hidden="true">CV</span>
-      </button>
-
-      <div class="cv-widget-actions" id="cv-widget-actions" aria-hidden="true" inert data-cv-widget-actions>
-        <a href="cv/Alex-Sliesariev-CV.pdf" data-cv-link target="_blank" rel="noopener" aria-label="Open CV in a new tab" data-i18n-aria="cv.viewAria">
-          <span data-i18n="cv.view">View CV</span><span aria-hidden="true">↗</span>
-        </a>
-        <a href="cv/Alex-Sliesariev-CV.pdf" data-cv-link download="Alex_Sliesariev_CV_En.pdf" aria-label="Download CV as PDF" data-i18n-aria="cv.downloadAria">
-          <span data-i18n="cv.download">Download CV</span><span aria-hidden="true">↓</span>
-        </a>
-      </div>
+    <div class="language-switcher" role="group" aria-label="Language" data-i18n-aria="accessibility.language">
+      <button type="button" data-language="en" aria-pressed="true">EN</button>
+      <button type="button" data-language="fr" aria-pressed="false">FR</button>
     </div>
 
     <nav class="main-nav" aria-label="Primary navigation" data-i18n-aria="accessibility.primaryNavigation">
@@ -75,14 +64,23 @@
       </div>
 
     </nav>
-
-    <div class="language-switcher" role="group" aria-label="Language" data-i18n-aria="accessibility.language">
-      <button type="button" data-language="en" aria-pressed="true">EN</button>
-      <button type="button" data-language="fr" aria-pressed="false">FR</button>
-      <button type="button" data-language="uk" aria-pressed="false">UK</button>
-      <button type="button" data-language="ru" aria-pressed="false">RU</button>
-    </div>
   </header>
+
+  <div class="cv-widget" role="group" aria-label="Curriculum vitae" data-i18n-aria="cv.group" data-cv-widget>
+    <button class="cv-widget-trigger" type="button" aria-label="Show CV options" data-i18n-aria="cv.toggleOpen" aria-expanded="false" aria-controls="cv-widget-actions" data-cv-widget-trigger>
+      <span class="section-kf cv-widget-kf" data-cv-keyframe aria-hidden="true"></span>
+      <span class="cv-widget-caption" aria-hidden="true">CV</span>
+    </button>
+
+    <div class="cv-widget-actions" id="cv-widget-actions" aria-hidden="true" inert data-cv-widget-actions>
+      <a href="cv/Alex-Sliesariev-CV.pdf" data-cv-link target="_blank" rel="noopener" aria-label="Open CV in a new tab" data-i18n-aria="cv.viewAria">
+        <span data-i18n="cv.view">View CV</span><span aria-hidden="true">↗</span>
+      </a>
+      <a href="cv/Alex-Sliesariev-CV.pdf" data-cv-link download="Alex_Sliesariev_CV_En.pdf" aria-label="Download CV as PDF" data-i18n-aria="cv.downloadAria">
+        <span data-i18n="cv.download">Download CV</span><span aria-hidden="true">↓</span>
+      </a>
+    </div>
+  </div>
 
   <main id="top">
     <canvas class="webgl-keyframes" data-webgl-keyframes aria-hidden="true"></canvas>
@@ -134,10 +132,10 @@
     </section>
 
     <figure id="showreel" class="hero-showreel" data-hero-showreel>
-      <figcaption class="hero-showreel-label">Showreel</figcaption>
+      <figcaption class="hero-showreel-label" data-i18n="showreel">Showreel</figcaption>
       <div class="hero-showreel-visual">
         <div class="hero-showreel-media" aria-hidden="true"></div>
-        <button class="hero-showreel-trigger" type="button" data-showreel-trigger aria-label="Showreel" aria-haspopup="dialog" hidden></button>
+        <button class="hero-showreel-trigger" type="button" data-showreel-trigger aria-label="Showreel" data-i18n-aria="showreel" aria-haspopup="dialog" hidden></button>
       </div>
     </figure>
     </div>
@@ -146,7 +144,7 @@
 
     <section class="work" id="work" aria-labelledby="work-title" data-work-section>
       <div class="work-heading-glass">
-        <h2 id="work-title" class="eyebrow" data-i18n="work.eyebrow">Works</h2>
+        <h2 id="work-title" class="eyebrow" data-i18n="work.eyebrow">Selected work</h2>
       </div>
 
       <article class="work-showcase" id="motion-work" aria-labelledby="motion-work-title" data-showcase="motion">
@@ -154,7 +152,7 @@
           <span>01</span>
           <div>
             <h3 id="motion-work-title" data-i18n="work.motion.title">Motion Design</h3>
-            <p data-i18n="work.motion.body">Explainers, advertising and visual systems built around timing, clarity and craft.</p>
+            <p data-i18n="work.motion.body">Explainers, ads and visual identities brought to life through motion.</p>
           </div>
           <div class="section-kf showcase-kf showcase-kf-motion" data-section-kf="motion" data-showcase-kf="motion" aria-hidden="true">
             <div class="kf-rig" data-kf-rig><div class="kf-kick" data-kf-kick>
@@ -176,7 +174,22 @@
           </div>
         </header>
         <div class="showcase-stage" data-showcase-stage="motion" aria-live="polite" aria-busy="true"></div>
-        <div class="showcase-gallery" data-showcase-gallery="motion" aria-label="Motion design project gallery" data-i18n-aria="accessibility.motionGallery"></div>
+        <div class="showcase-browser">
+          <div class="gallery-navigation" data-gallery-navigation hidden>
+            <span class="gallery-navigation-label" data-i18n="work.chooseVideo">Choose a video</span>
+            <div class="gallery-navigation-controls">
+              <button type="button" class="gallery-arrow" data-gallery-step="-1" aria-controls="motion-video-gallery" aria-label="Previous video" data-i18n-aria="work.previousVideo">
+                <svg viewBox="0 0 32 32" aria-hidden="true"><path class="gallery-arrow-diamond" d="M16 3 29 16 16 29 3 16Z"/><path class="gallery-arrow-chevron" d="m18 11-5 5 5 5"/></svg>
+              </button>
+              <span class="gallery-position" data-gallery-position aria-hidden="true"></span>
+              <span class="sr-only" data-gallery-status aria-live="polite" aria-atomic="true"></span>
+              <button type="button" class="gallery-arrow" data-gallery-step="1" aria-controls="motion-video-gallery" aria-label="Next video" data-i18n-aria="work.nextVideo">
+                <svg viewBox="0 0 32 32" aria-hidden="true"><path class="gallery-arrow-diamond" d="M16 3 29 16 16 29 3 16Z"/><path class="gallery-arrow-chevron" d="m14 11 5 5-5 5"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="showcase-gallery" id="motion-video-gallery" data-showcase-gallery="motion" aria-label="Motion design project gallery" data-i18n-aria="accessibility.motionGallery"></div>
+        </div>
       </article>
 
       <article class="work-showcase" id="ai-work" aria-labelledby="ai-work-title" data-showcase="ai">
@@ -184,7 +197,7 @@
           <span>02</span>
           <div>
             <h3 id="ai-work-title" data-i18n="work.ai.title">AI Video</h3>
-            <p data-i18n="work.ai.body">Films and campaigns shaped through image generation, iteration and production control.</p>
+            <p data-i18n="work.ai.body">Films and campaigns made with AI-assisted image and video tools.</p>
           </div>
           <div class="section-kf showcase-kf showcase-kf-ai" data-section-kf="ai" data-showcase-kf="ai" aria-hidden="true">
             <div class="kf-rig" data-kf-rig><div class="kf-kick" data-kf-kick>
@@ -206,7 +219,22 @@
           </div>
         </header>
         <div class="showcase-stage" data-showcase-stage="ai" aria-live="polite" aria-busy="true"></div>
-        <div class="showcase-gallery" data-showcase-gallery="ai" aria-label="AI video project gallery" data-i18n-aria="accessibility.aiGallery"></div>
+        <div class="showcase-browser">
+          <div class="gallery-navigation" data-gallery-navigation hidden>
+            <span class="gallery-navigation-label" data-i18n="work.chooseVideo">Choose a video</span>
+            <div class="gallery-navigation-controls">
+              <button type="button" class="gallery-arrow" data-gallery-step="-1" aria-controls="ai-video-gallery" aria-label="Previous video" data-i18n-aria="work.previousVideo">
+                <svg viewBox="0 0 32 32" aria-hidden="true"><path class="gallery-arrow-diamond" d="M16 3 29 16 16 29 3 16Z"/><path class="gallery-arrow-chevron" d="m18 11-5 5 5 5"/></svg>
+              </button>
+              <span class="gallery-position" data-gallery-position aria-hidden="true"></span>
+              <span class="sr-only" data-gallery-status aria-live="polite" aria-atomic="true"></span>
+              <button type="button" class="gallery-arrow" data-gallery-step="1" aria-controls="ai-video-gallery" aria-label="Next video" data-i18n-aria="work.nextVideo">
+                <svg viewBox="0 0 32 32" aria-hidden="true"><path class="gallery-arrow-diamond" d="M16 3 29 16 16 29 3 16Z"/><path class="gallery-arrow-chevron" d="m14 11 5 5-5 5"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="showcase-gallery" id="ai-video-gallery" data-showcase-gallery="ai" aria-label="AI video project gallery" data-i18n-aria="accessibility.aiGallery"></div>
+        </div>
       </article>
     </section>
 
@@ -227,7 +255,7 @@
               <svg class="pipeline-accent pipeline-accent-hourglass" viewBox="0 0 52 100" aria-hidden="true">
                 <path d="M4 10 L48 10 L4 50 Z M4 50 L48 90 L4 90 Z"></path>
               </svg>
-              <p class="pipeline-subtitle" data-i18n="pipeline.subtitle">I organize complex creative processes and improve them using practical combinations of AI, templates, scripts and everyday tools.</p>
+              <p class="pipeline-subtitle" data-i18n="pipeline.subtitle">I build production workflows with AI, templates and scripts to simplify complex projects and make them easier to repeat.</p>
             </div>
           </div>
 
@@ -249,7 +277,7 @@
                   <span class="stage-number">01</span>
                   <strong id="pipeline-title-analyze" data-i18n="pipeline.steps.analyze">Analyze</strong>
                 </button>
-                <p class="stage-detail" data-i18n="pipeline.details.analyze">Task, goals and constraints</p>
+                <p class="stage-detail" data-i18n="pipeline.details.analyze">Brief, goals and constraints</p>
                 <div class="pipeline-stage-more" id="pipeline-details-analyze" data-pipeline-details-source aria-hidden="true" inert hidden>
                   <p class="pipeline-stage-concepts" data-i18n="pipeline.concepts.analyze">AI assistants · Research · Briefing · Process mapping</p>
                   <ul class="pipeline-stage-tools" aria-label="Typical tools" data-i18n-aria="pipeline.toolListLabel">
@@ -270,7 +298,7 @@
                   <span class="stage-number">02</span>
                   <strong id="pipeline-title-organize" data-i18n="pipeline.steps.organize">Organize</strong>
                 </button>
-                <p class="stage-detail" data-i18n="pipeline.details.organize">Clear stages and process structure</p>
+                <p class="stage-detail" data-i18n="pipeline.details.organize">Define the production stages</p>
                 <div class="pipeline-stage-more" id="pipeline-details-organize" data-pipeline-details-source aria-hidden="true" inert hidden>
                   <p class="pipeline-stage-concepts" data-i18n="pipeline.concepts.organize">Spreadsheets · Databases · Project management</p>
                   <ul class="pipeline-stage-tools" aria-label="Typical tools" data-i18n-aria="pipeline.toolListLabel">
@@ -333,7 +361,7 @@
                   <span class="stage-number">05</span>
                   <strong id="pipeline-title-deliver" data-i18n="pipeline.steps.deliver">Deliver</strong>
                 </button>
-                <p class="stage-detail" data-i18n="pipeline.details.deliver">A practical working workflow</p>
+                <p class="stage-detail" data-i18n="pipeline.details.deliver">Hand over a workflow the team can use</p>
                 <div class="pipeline-stage-more" id="pipeline-details-deliver" data-pipeline-details-source aria-hidden="true" inert hidden>
                   <p class="pipeline-stage-concepts" data-i18n="pipeline.concepts.deliver">Documentation · Collaboration · Asset management · Handover</p>
                   <ul class="pipeline-stage-tools" aria-label="Typical tools" data-i18n-aria="pipeline.toolListLabel">
@@ -364,7 +392,7 @@
           </div>
 
           <div class="pipeline-scroll-status" aria-hidden="true">
-            <span data-i18n="pipeline.scrollHint">Scroll to build the system</span>
+            <span data-i18n="pipeline.scrollHint">Scroll to see the five stages</span>
             <span class="pipeline-progress-line"><i></i></span>
             <span data-pipeline-percent>00</span>
           </div>
@@ -372,18 +400,18 @@
       </div>
       <div class="pipeline-uses" aria-label="Pipeline applications" data-i18n-aria="accessibility.pipelineApplications" data-pipeline-uses>
         <div class="pipeline-use-grid" data-pipeline-use-grid>
-          <article data-pipeline-use-card><span>01</span><h3 data-i18n="pipeline.uses.ai.title">AI Video Production</h3><p data-i18n="pipeline.uses.ai.body">Characters, scenes, storyboards and generation workflows.</p></article>
-          <article data-pipeline-use-card><span>02</span><h3 data-i18n="pipeline.uses.scale.title">Scalable Content</h3><p data-i18n="pipeline.uses.scale.body">Template-based production for large sets of video variations.</p></article>
+          <article data-pipeline-use-card><span>01</span><h3 data-i18n="pipeline.uses.ai.title">AI Video Production</h3><p data-i18n="pipeline.uses.ai.body">Workflows for generating characters and scenes and developing storyboards.</p></article>
+          <article data-pipeline-use-card><span>02</span><h3 data-i18n="pipeline.uses.scale.title">Scalable Content</h3><p data-i18n="pipeline.uses.scale.body">Templates for producing many versions of a video.</p></article>
           <article data-pipeline-use-card><span>03</span><h3 data-i18n="pipeline.uses.automation.title">Custom Automation</h3><p data-i18n="pipeline.uses.automation.body">Connected tools, structured data and repeatable production processes.</p></article>
         </div>
-        <p class="pipeline-principle-note" data-i18n="pipeline.usesIntro">The same principle adapts to different production needs without forcing every project into one rigid setup.</p>
+        <p class="pipeline-principle-note" data-i18n="pipeline.usesIntro">The five stages stay the same. The tools and workflow change to fit each project.</p>
       </div>
     </section>
 
     <section class="about section" id="about" aria-labelledby="about-title" data-about-section>
       <div class="about-copy">
         <h2 id="about-title" class="eyebrow" data-i18n="about.eyebrow">About</h2>
-        <p class="about-lead" data-i18n="about.body">I’m based near Paris and have spent the past six years working in video production. My experience connects motion, filmmaking, AI-assisted production and the systems that make complex projects clear and repeatable.</p>
+        <p class="about-lead" data-i18n="about.body">I’m based near Paris and have worked in video production for six years. I work across motion design, filmmaking and AI-assisted production, and I build workflows that teams can reuse.</p>
       </div>
       <div class="section-kf about-kf" data-section-kf="about" aria-hidden="true">
         <div class="kf-rig" data-kf-rig><div class="kf-kick" data-kf-kick>
@@ -409,7 +437,7 @@
       <div class="contact-copy">
         <p class="eyebrow" data-i18n="contact.eyebrow">Contact</p>
         <h2 id="contact-title" data-i18n="contact.title">Let’s discuss your next project.</h2>
-        <p data-i18n="contact.body">For roles, freelance work, collaborations and pipeline projects.</p>
+        <p data-i18n="contact.body">I’m open to job opportunities, freelance projects and creative collaborations.</p>
       </div>
 
       <div class="section-kf contact-kf" data-section-kf="contact" data-contact-kf aria-hidden="true">
@@ -486,8 +514,8 @@
     <a href="#top" data-i18n="footer.backToTop">Back to top ↑</a>
   </footer>
 
-  <dialog class="showreel-dialog" data-showreel-dialog aria-label="Showreel">
-    <button class="showreel-close" type="button" data-showreel-close aria-label="Close showreel">×</button>
+  <dialog class="showreel-dialog" data-showreel-dialog aria-label="Showreel" data-i18n-aria="showreel">
+    <button class="showreel-close" type="button" data-showreel-close aria-label="Close showreel" data-i18n-aria="accessibility.closeShowreel">×</button>
     <div class="showreel-dialog-media" data-showreel-media></div>
   </dialog>
 
@@ -510,12 +538,12 @@
         <p class="dialog-short" data-dialog-short></p>
         <p class="dialog-full" data-dialog-full></p>
         <dl class="project-meta">
-          <div>
-            <dt data-i18n="dialog.role">Role</dt>
+          <div data-dialog-role-row>
+            <dt data-i18n="dialog.role">My role</dt>
             <dd data-dialog-role></dd>
           </div>
           <div data-dialog-pipeline-row>
-            <dt data-i18n="dialog.pipeline">Pipeline</dt>
+            <dt data-i18n="dialog.pipeline">Workflow</dt>
             <dd data-dialog-pipeline></dd>
           </div>
           <div data-dialog-year-row>
@@ -530,8 +558,8 @@
   <noscript>
     <p class="noscript-message">JavaScript is required to load the project list and Vimeo player.</p>
   </noscript>
-  <script src="keyframes-3d.js?v=contacts-view-order" defer></script>
-  <script src="app.js?v=localized-cv" defer></script>
+  <script src="keyframes-3d.js?v=cv-left" defer></script>
+  <script src="app.js?v=cv-toggle" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js" data-three-runtime async></script>
 </body>
 </html>
