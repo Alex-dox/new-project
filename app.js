@@ -1943,10 +1943,10 @@ function bindCvWidget() {
     }, 260);
   });
 
-  widget.addEventListener("focusout", () => {
-    queueMicrotask(() => {
-      if (!widget.contains(document.activeElement)) close();
-    });
+  // During focusout activeElement may still be body. Wait for the new
+  // focus target so an internal link stays interactive through click.
+  document.addEventListener("focusin", (event) => {
+    if ((pinnedOpen || hoverOpen) && !widget.contains(event.target)) close();
   });
 
   document.addEventListener("click", (event) => {
