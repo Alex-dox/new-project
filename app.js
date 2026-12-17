@@ -13,12 +13,12 @@ const scrubControllers = new WeakMap();
 const copy = {
   en: {
     meta: {
-      title: "Oleksandr Sliesariev — Motion, AI Video & Production Pipelines",
-      description: "Oleksandr Sliesariev’s portfolio: motion design, AI-assisted video and custom production workflows."
+      title: "Alex Sliesariev — Motion, AI Video & Production Pipelines",
+      description: "Alex Sliesariev’s portfolio: motion design, AI-assisted video and custom production workflows."
     },
     accessibility: {
       skipToWork: "Skip to work",
-      home: "Oleksandr Sliesariev — home",
+      home: "Alex Sliesariev — home",
       animateLogo: "Animate the keyframe logo",
       primaryNavigation: "Primary navigation",
       language: "Language",
@@ -43,7 +43,7 @@ const copy = {
       downloadAria: "Download CV as PDF"
     },
     hero: {
-      eyebrow: "Oleksandr Sliesariev",
+      eyebrow: "Alex Sliesariev",
       title: "Portfolio",
       specialty: "Motion Designer & AI Video Production Specialist",
       body: "I combine visual direction, motion design and AI-assisted workflows to create films, campaigns and scalable production systems.",
@@ -128,12 +128,12 @@ const copy = {
   },
   fr: {
     meta: {
-      title: "Oleksandr Sliesariev — Motion design, vidéo IA et automatisation de la production",
-      description: "Portfolio d’Oleksandr Sliesariev : motion design, production vidéo assistée par l’IA et automatisation sur mesure."
+      title: "Alex Sliesariev — Motion design, vidéo IA et automatisation de la production",
+      description: "Portfolio d’Alex Sliesariev : motion design, production vidéo assistée par l’IA et automatisation sur mesure."
     },
     accessibility: {
       skipToWork: "Aller aux projets",
-      home: "Oleksandr Sliesariev — accueil",
+      home: "Alex Sliesariev — accueil",
       animateLogo: "Animer le logo",
       primaryNavigation: "Navigation principale",
       language: "Langue",
@@ -158,7 +158,7 @@ const copy = {
       downloadAria: "Télécharger le CV au format PDF"
     },
     hero: {
-      eyebrow: "Oleksandr Sliesariev",
+      eyebrow: "Alex Sliesariev",
       title: "Portfolio",
       specialty: "Motion designer et spécialiste de la production vidéo assistée par l’IA",
       body: "J’associe direction artistique, motion design et IA pour réaliser des films et des campagnes, et pour créer des méthodes de production adaptées aux projets à grande échelle.",
@@ -827,7 +827,7 @@ function setLanguage(language, { updateUrl = true } = {}) {
   });
 
   const frenchCV = language === "fr";
-  const cvPath = frenchCV ? "cv/Alex-Sliesariev-CV-Fr.pdf?v=b7bdced7-no-c1" : "cv/Alex-Sliesariev-CV-En.pdf?v=26f6799e";
+  const cvPath = frenchCV ? "cv/Alex-Sliesariev-CV-Fr.pdf?v=8b49c054" : "cv/Alex-Sliesariev-CV-En.pdf?v=01157d2f";
   document.querySelectorAll("[data-cv-link]").forEach((link) => {
     link.setAttribute("href", cvPath);
     if (link.hasAttribute("download")) link.download = `Alex_Sliesariev_CV_${frenchCV ? "Fr" : "En"}.pdf`;
