@@ -827,7 +827,7 @@ function setLanguage(language, { updateUrl = true } = {}) {
   });
 
   const frenchCV = language === "fr";
-  const cvPath = frenchCV ? "cv/Alex-Sliesariev-CV-Fr.pdf" : "cv/Alex-Sliesariev-CV.pdf";
+  const cvPath = frenchCV ? "cv/Alex-Sliesariev-CV-Fr.pdf?v=b7bdced7" : "cv/Alex-Sliesariev-CV.pdf";
   document.querySelectorAll("[data-cv-link]").forEach((link) => {
     link.setAttribute("href", cvPath);
     if (link.hasAttribute("download")) link.download = `Alex_Sliesariev_CV_${frenchCV ? "Fr" : "En"}.pdf`;
@@ -1941,6 +1941,11 @@ function bindCvWidget() {
       hoverOpen = false;
       syncOpen();
     }, 260);
+  });
+
+  // Keep the trigger focused until the browser activates the anchor.
+  actions.addEventListener("mousedown", (event) => {
+    if (event.button === 0 && event.target.closest("a")) event.preventDefault();
   });
 
   // During focusout activeElement may still be body. Wait for the new
