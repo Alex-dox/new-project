@@ -827,7 +827,7 @@ function setLanguage(language, { updateUrl = true } = {}) {
   });
 
   const frenchCV = language === "fr";
-  const cvPath = frenchCV ? "cv/Alex-Sliesariev-CV-Fr.pdf?v=b7bdced7" : "cv/Alex-Sliesariev-CV-En.pdf";
+  const cvPath = frenchCV ? "cv/Alex-Sliesariev-CV-Fr.pdf?v=b7bdced7" : "cv/Alex-Sliesariev-CV-En.pdf?v=2a901268";
   document.querySelectorAll("[data-cv-link]").forEach((link) => {
     link.setAttribute("href", cvPath);
     if (link.hasAttribute("download")) link.download = `Alex_Sliesariev_CV_${frenchCV ? "Fr" : "En"}.pdf`;
