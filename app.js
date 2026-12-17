@@ -1920,12 +1920,13 @@ function bindCvWidget() {
     syncOpen();
   });
 
-  // Real mouse movement opens the hover preview; reload, focus and touch do not.
-  trigger.addEventListener("pointermove", (event) => {
+  const preview = (event) => {
     if (event.pointerType !== "mouse" || event.buttons || hoverOpen || suppressHover) return;
     hoverOpen = true;
     syncOpen();
-  });
+  };
+  trigger.addEventListener("pointerenter", preview);
+  trigger.addEventListener("pointermove", preview);
 
   widget.addEventListener("pointerenter", (event) => {
     if (event.pointerType === "mouse") window.clearTimeout(hoverCloseTimer);
@@ -1937,15 +1938,18 @@ function bindCvWidget() {
     window.clearTimeout(hoverCloseTimer);
     // Keep the links accessible while the pointer moves from the trigger.
     hoverCloseTimer = window.setTimeout(() => {
+      if (widget.matches(":hover") || actions.matches(":hover")) return;
       if (actions.contains(document.activeElement)) pinnedOpen = true;
       hoverOpen = false;
       syncOpen();
     }, 260);
   });
 
-  // Keep the trigger focused until the browser activates the anchor.
-  actions.addEventListener("mousedown", (event) => {
-    if (event.button === 0 && event.target.closest("a")) event.preventDefault();
+  // Keep the native links active from press through release, including touch.
+  actions.addEventListener("pointerenter", () => window.clearTimeout(hoverCloseTimer));
+  actions.addEventListener("pointerdown", () => {
+    window.clearTimeout(hoverCloseTimer);
+    pinnedOpen = true;
   });
 
   // During focusout activeElement may still be body. Wait for the new

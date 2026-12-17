@@ -11,6 +11,27 @@
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=compact-hero">
+  <style>
+    /* Keep both link hit areas stationary and connected to the trigger. */
+    .cv-widget.is-open .cv-widget-actions {
+      transition: opacity 140ms ease;
+    }
+    .cv-widget.is-open .cv-widget-actions::after {
+      content: "";
+      position: absolute;
+      left: 100%;
+      top: 0;
+      bottom: 0;
+      width: 10px;
+      pointer-events: auto;
+    }
+    .cv-widget.is-open .cv-widget-actions a {
+      min-height: 44px;
+      transform: none;
+      pointer-events: auto;
+    }
+    .cv-widget-actions a > span { pointer-events: none; }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#work" data-i18n="accessibility.skipToWork">Skip to work</a>
@@ -559,7 +580,7 @@
     <p class="noscript-message">JavaScript is required to load the project list and Vimeo player.</p>
   </noscript>
   <script src="keyframes-3d.js?v=cv-left" defer></script>
-  <script src="app.js?v=cv-focus-3" defer></script>
+  <script src="app.js?v=cv-native-4" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js" data-three-runtime async></script>
 </body>
 </html>
